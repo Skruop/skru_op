@@ -1,35 +1,121 @@
 <footer>
-  <div>
-    <h2>Her er ofte noget branding</h2>
-    <p>Med et tekst, som konvertere</p>
-  </div>
-  <div>
-    <h2>Kontakt</h2>
-    <p>
-      <a href="#">En mail</a>
-    </p>
-    <p>
-      <a href="#">Et telefon nummer</a>
-    </p>
-    <p>En rigtig</p>
-    <p>Adresse</p>
+  <hr />
+  <div class="spacer">
+    <div class="pc_grid">
+      <div>
+        <img class="skruoplogo" src="/public/img/logo.svg" alt="logo" />
+      </div>
+      <div>
+        <h2>KONTAKT:</h2>
+        <div class="socials">
+          <div class="social-grid">
+            <img class="sociallogo" src="/public/img/ig.svg" alt="" />
+            <p>
+              <a href="#">@skru.op</a>
+            </p>
+          </div>
+
+          <div class="social-grid">
+            <img class="sociallogo" src="/public/img/tiktok.svg" alt="" />
+            <p>
+              <a href="#">@skru.op</a>
+            </p>
+          </div>
+
+          <div class="social-grid">
+            <img class="sociallogo" src="/public/img/mail.svg" alt="" />
+            <p>
+              <a href="#">ionosbooking@gmail.com</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sponsors">
+      <img class="sponsorlogo" src="/public/img/gunst.svg" alt="gunst" />
+      <img class="sponsorlogo" src="/public/img/ionos.svg" alt="ionos" />
+      <img class="sponsorlogo" src="/public/img/tuborg.svg" alt="tuborg" />
+      <img class="sponsorlogo" src="/public/img/buhu.svg" alt="buhu" />
+      <img class="sponsorlogo" src="/public/img/synagi.svg" alt="synagi" />
+    </div>
   </div>
 </footer>
 
 <style>
   footer {
     width: 100%;
-    height: 50vh;
+    /* height: 140vh; */
+
     display: grid;
     grid-template-columns: 1fr;
-    padding: 10% 10% 0 10%;
-    background-color: #444;
+
+    background-color: #080808;
     color: #fff;
+    padding-bottom: 8rem;
+  }
+  h2 {
+    font-family: sans-serif;
+    font-weight: 800;
+    margin-top: 4rem;
+  }
+
+  .spacer {
+    padding: 10% 10% 0 10%;
+  }
+
+  hr {
+    margin-top: 4rem;
+    margin-bottom: 2rem;
+    width: 100%;
+    background-color: #fff;
+    height: 3px;
+  }
+
+  p a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.5rem;
+    text-align: left;
+    font-family: sans-serif;
+  }
+
+  .sociallogo {
+    width: 3rem;
+    color: white;
+  }
+
+  .social-grid {
+    margin-block: 1rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .socials {
+    margin-top: 1rem;
+  }
+
+  .sponsorlogo {
+    height: 3rem;
+  }
+  .sponsors {
+    margin-top: 6rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    gap: 10px;
   }
 
   @media screen and (min-width: 768px) {
-    footer {
+    .pc_grid {
+      display: grid;
       grid-template-columns: 2fr 1fr;
+    }
+
+    .skruoplogo {
+      width: 40%;
+    }
+    h2 {
+      margin-top: 0;
     }
   }
 </style>
