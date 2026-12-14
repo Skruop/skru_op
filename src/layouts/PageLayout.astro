@@ -1,0 +1,61 @@
+---
+import "../styles/style.css";
+
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+const { title, headline, text } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <nav>
+      <ul>
+        <a href="/">LOGO</a>
+        <ul>
+          <li>
+            <a href="/events">EVENTS</a>
+          </li>
+          <li>
+            <a href="/opencall">OPEN CALL</a>
+          </li>
+          <li>
+            <a href="/arkiv">ARKIV</a>
+          </li>
+          <li>
+            <a href="/omos">OM OS</a>
+          </li>
+        </ul>
+      </ul>
+    </nav>
+    <Header headline={headline} text={text} />
+
+    <slot />
+
+    <Footer />
+  </body>
+  <style>
+    nav {
+      padding: 1rem;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    a {
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</html>
