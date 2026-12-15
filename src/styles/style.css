@@ -10,6 +10,51 @@ img {
   display: block;
 }
 
+.dm-sans-standard {
+  font-family: "DM Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-style: normal;
+}
+
+:root {
+  /* Farvepalette */
+
+  /* Fonts */
+  --black: "DM Sans", sans-serif;
+}
+
+
 body {
   background-color: #080808;
+}
+
+main {
+  margin-inline: 4rem;
+}
+
+h1 {
+  color: white;
+  font-family: var(--black);
+  font-weight: 1000;
+  -webkit-text-stroke: 1px white;
+  font-size: 3rem;
+}
+
+h2 {
+  color: white;
+  font-family: var(--black);
+}
+
+h3 {
+  color: white;
+  font-family: var(--black);
+}
+
+p {
+  color: white;
+  font-family: var(--black);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.5rem;
 }
