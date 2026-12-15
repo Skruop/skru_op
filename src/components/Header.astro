@@ -1,26 +1,153 @@
 ---
-const { headline, text } = Astro.props;
+const headLogo = "/img/logo.svg";
 ---
 
 <header>
-  <div>
-    <h1>{headline}</h1>
-    <p>{text}</p>
+  <div class="flex_header">
+    <div class="logo">
+    <a href="/"><img src={headLogo} alt="logo"></a>
+    </div>
+    <div>
+    <nav class="nav_controls">
+      <ul class="menu">
+        <li><a href="/src/pages/events.astro">EVENTS</a></li>
+        <li><a href="/src/pages/opencall.astro">OPEN CALL</a></li>
+        <li><a href="/src/pages/arkiv.astro">ARKIV</a></li>
+        <li><a href="/src/pages/omos.astro">OM OS</a></li>
+      </ul>
+    </nav>
+    <button class="burger">
+        <span class="line"></span>
+        <span class="line"></span>
+        <span class="line"></span>
+    </button>
+    </div>
   </div>
 </header>
 
 <style>
   header {
-    width: 100%;
-    height: 50vh;
+    /* From https://css.glass */
+background: rgba(109, 109, 109, 0.21);
+box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+backdrop-filter: blur(5px);
+-webkit-backdrop-filter: blur(5px);
+border: 1px solid rgba(109, 109, 109, 0.43);
+    padding-block: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .flex_header {
     display: flex;
+    flex-direction: row;
     align-items: center;
-    background-color: #ccc;
+    justify-content: space-between;
+    margin-inline: 1.5rem;
   }
-  div {
-    padding: 0 10%;
+
+  .logo {
+    width: 20%;
   }
-  p {
-    font-size: larger;
+
+  .menu a {
+    display: block;
+    padding: 5%;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 1rem;
+    color: #131313;
+    text-decoration: none;
+    transition: color 0.3s;
+    text-align: left;
+  }
+
+  .menu a:hover {
+    text-decoration: underline solid #e4efff;
+    color: #4a6dc0;
+    width: 100%;
+  }
+
+  .burger {
+    width: 40px;
+    height: 30px;
+    cursor: pointer;
+  }
+
+  .burger .line {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: white;
+    margin-bottom: 7px;
+    transition: 0.2s linear;
+  }
+
+  .menu {
+    display: none;
+  }
+
+  .burger {
+    display: block;
+    background-color: transparent;
+    border: 0;
+  }
+
+  .burger.active .line:nth-child(1) {
+    transform: rotate(45deg) translate(7px, 7px);
+    transition: 0.2s linear;
+  }
+
+  .burger.active .line:nth-child(2) {
+    opacity: 0;
+    transition: 0.15s linear;
+  }
+
+  .burger.active .line:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+    transition: 0.2s linear;
+  }
+
+  .nav_controls {
+    position: relative;
+  }
+
+  nav.active .menu {
+    display: block;
+    /* From https://css.glass */
+background: rgba(27, 27, 27, 0.80);
+box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+backdrop-filter: blur(5px);
+-webkit-backdrop-filter: blur(5px);
+border: 1px solid rgba(109, 109, 109, 0.80);
+    position: absolute;
+    /* top og right ændrer på fold ud menuens position */
+    top: 40px;
+    right: -15px;
+    border-radius: 2px;
+    z-index: 2;
+  }
+
+  nav.active .menu li {
+    list-style: none;
+    margin-block: 10px 10px;
+    margin-inline: 25px 40px;
+  }
+
+  nav.active .menu a {
+    color: white;
+    font-size: 16px;
+    width: 10ch;
   }
 </style>
+
+<script>
+const burger = document.querySelector(".burger");
+const nav = document.querySelector("nav");
+
+burger.addEventListener("click", burgerClick);
+function burgerClick() {
+  burger.classList.toggle("active");
+  nav.classList.toggle("active");
+}
+</script>
