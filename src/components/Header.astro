@@ -28,13 +28,14 @@ const headLogo = "/img/logo.svg";
 <style>
   header {
     /* From https://css.glass */
-background: rgba(109, 109, 109, 0.21);
-box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-backdrop-filter: blur(5px);
--webkit-backdrop-filter: blur(5px);
-border: 1px solid rgba(109, 109, 109, 0.43);
+    background: rgba(109, 109, 109, 0.21);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(109, 109, 109, 0.43);
     padding-block: 1rem;
-    position: sticky;
+    position: fixed;
+    width: 100%;
     top: 0;
     z-index: 50;
   }
@@ -115,11 +116,11 @@ border: 1px solid rgba(109, 109, 109, 0.43);
   nav.active .menu {
     display: block;
     /* From https://css.glass */
-background: rgba(27, 27, 27, 0.80);
-box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-backdrop-filter: blur(5px);
--webkit-backdrop-filter: blur(5px);
-border: 1px solid rgba(109, 109, 109, 0.80);
+    background: rgba(27, 27, 27, 0.80);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(109, 109, 109, 0.80);
     position: absolute;
     /* top og right ændrer på fold ud menuens position */
     top: 40px;
@@ -138,6 +139,50 @@ border: 1px solid rgba(109, 109, 109, 0.80);
     color: white;
     font-size: 16px;
     width: 10ch;
+  }
+
+  @media screen and (min-width: 768px) {
+
+    .logo {
+      width: 6%;
+    }
+
+    .burger {
+      display: none;
+    }
+
+    .menu {
+      display: flex;
+    }
+
+    ul {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .menu li {
+      list-style: none;
+    }
+
+    .menu a {
+      color: white;
+      width: 10ch;
+    }
+
+    .menu a:hover {
+      width: 10ch;
+      text-decoration: none;
+      color: white;
+      /* From https://css.glass */
+      background: rgba(27, 27, 27, 0.80);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border: 1px solid rgba(109, 109, 109, 0.80);
+    }
   }
 </style>
 
