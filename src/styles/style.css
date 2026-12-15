@@ -1,3 +1,4 @@
+/* Reset */
 * {
   padding: 0;
   margin: 0;
@@ -10,6 +11,7 @@ img {
   display: block;
 }
 
+/* Font import */
 .dm-sans-standard {
   font-family: "DM Sans", sans-serif;
   font-optical-sizing: auto;
@@ -19,19 +21,33 @@ img {
 
 :root {
   /* Farvepalette */
-
+  --heavymetal: #272b23;
+  --dollylight: #fefee8;
+  --dolly: #fefa84;
+  --oceangreen: #45ac7e;
+  --puertorico: #2cc9ae;
+  --dodgerblue: #2b8cff;
+  --black: #080808;
   /* Fonts */
   --black: "DM Sans", sans-serif;
 }
 
-
+/* Background */
 body {
-  background-color: #080808;
+  background-color: #6ed8a3;
+  background: linear-gradient(0deg, rgba(110, 216, 163, 1) -0%, rgba(8, 8, 8, 1) 5%, rgba(8, 8, 8, 1) 100%);
+}
+
+html {
+  background-color: #6ed8a3;
+  background-color: linear-gradient(0deg, rgba(110, 216, 163, 1) -0%, rgba(8, 8, 8, 1) 5%, rgba(8, 8, 8, 1) 99%, rgba(110, 216, 163, 1) 130%);
 }
 
 main {
   margin-inline: 4rem;
 }
+
+/* Tekst størelse */
 
 h1 {
   color: white;
