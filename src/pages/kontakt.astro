@@ -1,39 +1,45 @@
 ---
 import PageLayout from "../layouts/PageLayout.astro";
+const { button_link } = Astro.props;
 ---
 
 <PageLayout title="Fetch Example" headline="An Example With Fetch" text="Soon you know">
-  <div>
-    <h1>KONTAKT</h1>
-    <h2>
-      HAR DU SPØRGSMÅL ELLER ANDRE TANKER? <br />
-      TØV IKKE MED AT KONTAKT OS HER!
-    </h2>
+  <div class="all_spacer">
+    <div>
+      <h1>KONTAKT</h1>
+      <h2>
+        HAR DU SPØRGSMÅL ELLER ANDRE TANKER? <br />
+        TØV IKKE MED AT KONTAKT OS HER!
+      </h2>
 
-    <div class="column1">
-      <div class="container">
-        <h3>MAIL</h3>
-        <p>ionosbooking@gmail.com</p>
-      </div>
+      <div class="column1">
+        <div class="container">
+          <h3>MAIL</h3>
+          <p>ionosbooking@gmail.com</p>
+        </div>
 
-      <div class="container">
-        <h3>SOCIALS</h3>
-        <ul class="list-styling">
-          <li>
-            <a href="https://www.instagram.com/skru.op/">INSTAGRAM</a>
-          </li>
-          <li>
-            <a href="https://www.tiktok.com/@skru.op">TIK TOK</a>
-          </li>
-          <li>
-            <a href="https://www.facebook.com/profile.php?id=61592133426647">FACEBOOK</a>
-          </li>
-        </ul>
-      </div>
-      <div class="container">
+        <div class="container">
+          <h3>SOCIALS</h3>
+          <ul class="list-styling">
+            <li>
+              <a href="https://www.instagram.com/skru.op/">INSTAGRAM</a>
+            </li>
+            <li>
+              <a href="https://www.tiktok.com/@skru.op">TIK TOK</a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com/profile.php?id=61592133426647">FACEBOOK</a>
+            </li>
+          </ul>
+        </div>
+        <div class="container">
+          <div>
+            <h3>CVR</h3>
+            <p>1234567890</p>
+          </div>
+        </div>
         <div>
-          <h3>CVR</h3>
-          <p>1234567890</p>
+          <img class="rød-blob" src="public/images/red_blob.png" alt="rød blob" />
         </div>
       </div>
       <div>
@@ -44,7 +50,6 @@ import PageLayout from "../layouts/PageLayout.astro";
 </PageLayout>
 
 <style>
-  
   .rød-blob {
     width: 100%;
     right: -40%;
@@ -79,7 +84,7 @@ import PageLayout from "../layouts/PageLayout.astro";
     }
     .rød-blob {
       width: 90%;
-      top:10%;
+      top: 10%;
       right: -30%;
     }
   }

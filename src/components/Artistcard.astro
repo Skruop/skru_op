@@ -1,0 +1,43 @@
+---
+const {artist_image, image_alt, artist_navn, artist_tekst} = Astro.props;
+---
+
+<article>
+    <div class="artist_content">
+    <img class="artist_image" src={artist_image} alt={image_alt}>
+    <div class="artist_text">
+    <div>
+      <h3>{artist_navn}</h3>
+    </div>
+    <div>
+      <p>{artist_tekst}</p>
+    </div>
+    </div>
+  </div>
+</article>
+
+<style>
+     .artist_content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .artist_image {
+    margin: auto;
+    margin-block: 8% 7%;
+    width: 85%;
+    /* Her er hjemmesiden brugt til borderen om billedet 
+    https://codyhouse.co/nuggets/css-gradient-borders */
+    background: linear-gradient(white, white) padding-box,
+              linear-gradient(to bottom, #FFFEE9, #FFFDB9, #6ED8A3) border-box;
+    border-radius: 40px 100px;
+    border: 8px solid transparent;
+  }
+
+  .artist_text {
+   margin: 0px 28.5312px;
+   margin-bottom: 15%;
+  }
+
+</style>
