@@ -1,5 +1,7 @@
 ---
 import PageLayout from "../layouts/PageLayout.astro";
+
+import Button from "../components/Button.astro";
 ---
 
 <PageLayout title="Fetch Example" headline="An Example With Fetch" text="Soon you know">
@@ -40,8 +42,10 @@ import PageLayout from "../layouts/PageLayout.astro";
     <p>Er det dig vi skal høre næste gang?</p>
     <p>Meld dig til her</p>
   </div>
+  <!-- Det her skal man sætte ind for at redigere, hvad button linker til og
+   ændre på teksten -->
   <div>
-    <button class="tilmeld_button"><a href="#">TILMELD MIG!</a></button>
+    <Button button_link="/opencall" button_tekst="TILMELD MIG!"/>
   </div>
 </PageLayout>
 
@@ -154,15 +158,17 @@ import PageLayout from "../layouts/PageLayout.astro";
     border: none;
     border-radius: 20px 80px 20px 80px;
     font-family: var(--black);
-    font-weight: 1000;
-    -webkit-text-stroke: 1px rgb(0, 0, 0);
     font-size: 1.5rem;
-    
+    display: flex;
+    justify-self: center;
+    margin-top: 8%;
   }
 
   .tilmeld_button a {
     text-decoration: none;
     color: black;
+    -webkit-text-stroke: 1px rgb(0, 0, 0);
+    font-weight: 1000;
   }
 
   .tilmeld_button:hover {
