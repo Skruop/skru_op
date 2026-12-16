@@ -5,23 +5,35 @@ const headLogo = "/img/logo.svg";
 <header>
   <div class="flex_header">
     <div class="logo">
-    <a href="/"><img src={headLogo} alt="logo"></a>
+      <a href="/">
+        <img src={headLogo} alt="logo" />
+      </a>
     </div>
     <div>
-    <nav class="nav_controls">
-      <ul class="menu">
-        <li><a href="/events">KOMMENDE EVENTS</a></li>
-        <li><a href="/opencall">OPEN CALL</a></li>
-        <li><a href="/arkiv">EVENT ARKIV</a></li>
-        <li><a href="/omos">OM OS</a></li>
-         <li><a href="/kontakt">KONTAKT</a></li>
-      </ul>
-    </nav>
-    <button class="burger">
+      <nav class="nav_controls">
+        <ul class="menu">
+          <li>
+            <a href="/events">KOMMENDE EVENTS</a>
+          </li>
+          <li>
+            <a href="/opencall">OPEN CALL</a>
+          </li>
+          <li>
+            <a href="/arkiv">EVENT ARKIV</a>
+          </li>
+          <li>
+            <a href="/omos">OM OS</a>
+          </li>
+          <li>
+            <a href="/kontakt">KONTAKT</a>
+          </li>
+        </ul>
+      </nav>
+      <button class="burger">
         <span class="line"></span>
         <span class="line"></span>
         <span class="line"></span>
-    </button>
+      </button>
     </div>
   </div>
 </header>
@@ -62,6 +74,7 @@ const headLogo = "/img/logo.svg";
     text-decoration: none;
     transition: color 0.3s;
     text-align: left;
+    font-weight: 600;
   }
 
   .menu a:hover {
@@ -117,11 +130,11 @@ const headLogo = "/img/logo.svg";
   nav.active .menu {
     display: block;
     /* From https://css.glass */
-    background: rgba(27, 27, 27, 0.80);
+    background: rgba(27, 27, 27, 0.8);
     box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
-    border: 1px solid rgba(109, 109, 109, 0.80);
+    border: 1px solid rgba(109, 109, 109, 0.8);
     position: absolute;
     /* top og right ændrer på fold ud menuens position */
     top: 40px;
@@ -143,7 +156,6 @@ const headLogo = "/img/logo.svg";
   }
 
   @media screen and (min-width: 768px) {
-
     .flex_header {
       margin-inline: 3.5rem;
     }
@@ -181,18 +193,17 @@ const headLogo = "/img/logo.svg";
       width: max-content;
       text-decoration: none;
       color: rgba(255, 255, 255, 0.559);
-
     }
   }
 </style>
 
 <script>
-const burger = document.querySelector(".burger");
-const nav = document.querySelector("nav");
+  const burger = document.querySelector(".burger");
+  const nav = document.querySelector("nav");
 
-burger.addEventListener("click", burgerClick);
-function burgerClick() {
-  burger.classList.toggle("active");
-  nav.classList.toggle("active");
-}
+  burger.addEventListener("click", burgerClick);
+  function burgerClick() {
+    burger.classList.toggle("active");
+    nav.classList.toggle("active");
+  }
 </script>
