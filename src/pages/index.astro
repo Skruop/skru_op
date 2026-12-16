@@ -10,6 +10,18 @@ import PageLayout from "../layouts/PageLayout.astro";
     <h1>VI BRINGER DEN MUSISKE UNDEGRUND TIL DIG</h1>
     <p>Vi er en uafhængig, frivilligdrevet musik- og kulturplatform, der arbejder for at skabe mere plads til forskellige genrer og musikalske udtryk i Danmark.</p>
   </div>
+  <div class="playlist_container">
+    <video autoplay muted loop class="index_video">
+      <source src="/video/pulz_blob.mp4" type="video/mp4">
+    </video>
+    <img class="playlist_cover" src="/images/playlist_cover.webp" alt="Playlist cover">
+    <div class="playlist_buttons_container">
+      <div class="playlist_buttons_position">
+      <button class="playlist_buttons spotify_button"><a href="#">SPOTIFY</a></button>
+      <button class="playlist_buttons"><a href="#">APPLE MUSIC</a></button>
+      </div>
+    </div>
+  </div>
 </PageLayout>
 
 <style>
@@ -28,5 +40,57 @@ import PageLayout from "../layouts/PageLayout.astro";
     width: 60%;
     margin-inline: auto;
     margin-bottom: 1.5rem;
+  }
+
+  .index_video {
+    width: 100%;
+  }
+
+  .playlist_container {
+    position: relative;
+  }
+
+  .playlist_cover {
+    position: absolute;
+    top: 100px;
+    left: 30%;
+    width: 40%;
+  }
+
+  .playlist_buttons_container {
+    position: relative;
+  }
+
+  .spotify_button a{
+    padding-inline: 20px;
+  }
+
+  .playlist_buttons_position {
+    display: flex;
+    gap: 3.2rem;
+    position: absolute;
+    bottom: 60px;
+  }
+
+  .playlist_buttons {
+    background: radial-gradient(ellipse at top,#2B8CFF, #7CB7FF, #B8D8FF, #FFFFFF);
+    padding-block: 5px;
+    padding-inline: 20px;
+    border: none;
+    border-radius: 20px 50px 50px 80px;
+    font-family: var(--black);
+    font-weight: 1000;
+    -webkit-text-stroke: 1px rgb(0, 0, 0);
+    font-size: 1.2rem;
+  }
+
+  .playlist_buttons a {
+    text-decoration: none;
+    color: black;
+  }
+
+  .playlist_buttons a:hover {
+    color: white;
+    -webkit-text-stroke: 1px rgb(255, 255, 255);
   }
 </style>
