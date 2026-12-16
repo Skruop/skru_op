@@ -2,12 +2,15 @@
 import PageLayout from "../layouts/PageLayout.astro";
 
 import Button from "../components/Button.astro";
+import Backbtn from "../components/Backbtn.astro";
 
-const { button_link } = Astro.props;
 
 ---
 
 <PageLayout title="Fetch Example" headline="An Example With Fetch" text="Soon you know">
+   <div class="back">
+    <Backbtn button_link="/events" />
+  </div>
 <!-- <div class="events">   
   
   <div class="eventcard">
