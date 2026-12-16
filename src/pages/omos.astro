@@ -60,30 +60,39 @@ import PageLayout from "../layouts/PageLayout.astro";
 <style>
   body {
     padding-top: 10rem;
+    position: relative;
   }
   div {
-    padding-bottom: 5rem;
+    padding-bottom: 2rem;
   }
   .stjerne {
     width: auto;
     margin: auto;
   }
-  .karrusel {
-    
-  }
 
   .blob-right {
-    transform: translateX(64px);
+    width: 60%;
+    display: block;
+    margin-left: auto;
+    transform: none;
   }
 
   .blob-left {
-    margin-left: -62px;
+    margin-left: -64px;
+    width: 60%;
+    position: relative;
+    z-index: 1;
+  }
+
+  .karrusel {
+    height: auto;
   }
 
   @media screen and (min-width: 768px) {
     .columngrid {
       display: grid;
       grid-template-columns: 1fr 1fr;
+      gap: 80px;
 
       .orderclass {
         order: 2;
