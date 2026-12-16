@@ -56,7 +56,7 @@ import Button from "../components/Button.astro";
     <Button button_link="/opencall" button_tekst="TILMELD MIG!" />
   </div>
   <div class="events">
-    <h2>KOMMENDE EVENTS</h2>
+    <h2 class="eventoverskrift">KOMMENDE EVENTS</h2>
     <div class="event_col">
       <div class="eventcard">
         <a href="">
@@ -66,7 +66,7 @@ import Button from "../components/Button.astro";
               <h4>R&B HIPHOP TRAP</h4>
               <div class="eventblob_col">
                 <p class="datoevent">21. August 2026</p>
-                <img class="arrow" src="/img/arrow.svg" alt="arrow" />
+                <img class="arrow" src="/img/arrowblack.svg" alt="arrow" />
               </div>
             </div>
             <img class="blob" src="/img/blueeventblob.svg" alt="event grafik blue blob" />
@@ -77,11 +77,11 @@ import Button from "../components/Button.astro";
         <a href="">
           <div class="singleevent_overlap">
             <div class="eventinfo">
-              <h3 class="eventtitle">SKRU OP: AMAGER</h3>
-              <h4>R&B HIPHOP TRAP</h4>
+              <h3 class="eventtitle">SKRU OP: ODENSE</h3>
+              <h4>POP HIPHOP</h4>
               <div class="eventblob_col">
-                <p class="datoevent">21. August 2026</p>
-                <img class="arrow" src="/img/arrow.svg" alt="arrow" />
+                <p class="datoevent">28. November 2026</p>
+                <img class="arrow" src="/img/arrowblack.svg" alt="arrow" />
               </div>
             </div>
             <img class="blob" src="/img/redeventblob.svg" alt="event grafik blue blob" />
@@ -93,10 +93,10 @@ import Button from "../components/Button.astro";
           <div class="singleevent_overlap">
             <div class="eventinfo">
               <h3 class="eventtitle">SKRU OP: AMAGER</h3>
-              <h4>R&B HIPHOP TRAP</h4>
+              <h4>HIPHOP TRAP</h4>
               <div class="eventblob_col">
-                <p class="datoevent">21. August 2026</p>
-                <img class="arrow" src="/img/arrow.svg" alt="arrow" />
+                <p class="datoevent">17. December 2026</p>
+                <img class="arrow" src="/img/arrowblack.svg" alt="arrow" />
               </div>
             </div>
             <img class="blob" src="/img/blueeventblob.svg" alt="event grafik blue blob" />
@@ -107,11 +107,11 @@ import Button from "../components/Button.astro";
         <a href="">
           <div class="singleevent_overlap">
             <div class="eventinfo">
-              <h3 class="eventtitle">SKRU OP: AMAGER</h3>
-              <h4>R&B HIPHOP TRAP</h4>
+              <h3 class="eventtitle">SKRU OP: AARHUS</h3>
+              <h4>HIPHOP TRAP</h4>
               <div class="eventblob_col">
-                <p class="datoevent">21. August 2026</p>
-                <img class="arrow" src="/img/arrow.svg" alt="arrow" />
+                <p class="datoevent">16. Januar 2027</p>
+                <img class="arrow" src="/img/arrowblack.svg" alt="arrow" />
               </div>
             </div>
             <img class="blob" src="/img/greeneventblob.svg" alt="event grafik blue blob" />
@@ -132,7 +132,7 @@ import Button from "../components/Button.astro";
   }
 
   h4 {
-    color: white;
+    color: black;
     font-family: var(--black);
     font-size: 1.5rem;
   }
@@ -142,6 +142,7 @@ import Button from "../components/Button.astro";
   }
   .datoevent {
     font-size: 1.3rem;
+    color: #080808;
   }
   body {
     padding-top: 10rem;
@@ -164,7 +165,7 @@ import Button from "../components/Button.astro";
     margin-block: 1rem;
     width: 80%;
     /* Her er hjemmesiden brugt til borderen om billedet
-          https://codyhouse.co/nuggets/css-gradient-borders */
+            https://codyhouse.co/nuggets/css-gradient-borders */
     background:
       linear-gradient(white, white) padding-box,
       linear-gradient(to bottom, #fffee9, #fffdb9, #6ed8a3) border-box;
@@ -184,14 +185,11 @@ import Button from "../components/Button.astro";
     display: flex;
     overflow-x: auto;
 
-    gap: 10px;
+    gap: 20px;
   }
 
   .card {
     flex: 0 0 20em;
-    /* flex: content; */
-    /* width: 320px;
-          height: 320px; */
   }
 
   .tilmeldcta {
@@ -222,17 +220,40 @@ import Button from "../components/Button.astro";
     grid-template-rows: 1fr;
   }
 
+  .undervisertitel {
+    margin-top: 5rem;
+    margin-bottom: 3rem;
+  }
+
+  .eventoverskrift {
+    margin-top: 6rem;
+  }
+
   .eventinfo {
     grid-column: 1;
     grid-row: 1;
     z-index: 3;
     margin-top: 2rem;
+    /* Her er hjemmesiden brugt til borderen om billedet
+            https://codyhouse.co/nuggets/css-gradient-borders */
+    background:
+      linear-gradient(rgba(255, 255, 255, 0), rgba(255, 255, 255, 0)) padding-box,
+      linear-gradient(to bottom, #fffee9, #fffdb9, #6ed8a3) border-box;
+    border-radius: 40px 100px;
+    border: 8px solid transparent;
+    height: 160px;
+    padding-inline: 1rem;
+  }
+
+  .eventtitle {
+    color: #080808;
   }
 
   .blob {
     grid-column: 1;
     grid-row: 1;
     z-index: 0;
+    width: 100%;
   }
 
   a {
@@ -245,7 +266,7 @@ import Button from "../components/Button.astro";
 
   .underviser_img {
     /* Her er hjemmesiden brugt til borderen om billedet
-          https://codyhouse.co/nuggets/css-gradient-borders */
+            https://codyhouse.co/nuggets/css-gradient-borders */
     background:
       linear-gradient(white, white) padding-box,
       linear-gradient(to bottom, #fffee9, #fffdb9, #6ed8a3) border-box;
