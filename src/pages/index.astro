@@ -5,6 +5,7 @@ import Button from "../components/Button.astro";
 ---
 
 <PageLayout title="Fetch Example" headline="An Example With Fetch" text="Soon you know">
+  <div class="all_spacer">
   <div>
     <img class="blob_logo" src="/img/blob_logo.svg" alt="logo med blå gradient blob bag ved">
   </div>
@@ -42,13 +43,17 @@ import Button from "../components/Button.astro";
     <p>Er det dig vi skal høre næste gang?</p>
     <p>Meld dig til her</p>
   </div>
-  <!-- Det her skal man sætte ind for at redigere, hvad button linker til og
-   ændre på teksten -->
-  <div>
+  <div class="button_control">
     <Button button_link="/opencall" button_tekst="TILMELD MIG!"/>
   </div>
-  <div class="banner_control">
+  </div>
+  <div>
   <img class="banner" src="/public/images/banner.webp" alt="Skru Op event banner">
+  </div>
+  <div class="all_spacer">
+    <div class="button_control">
+    <Button button_link="/opencall" button_tekst="LÆS OM NÆSTE EVENT"/>
+  </div>
   </div>
 </PageLayout>
 
@@ -154,35 +159,12 @@ import Button from "../components/Button.astro";
     font-weight: 600;
   }
 
-  .tilmeld_button {
-    background: radial-gradient(ellipse 45% 95% at 52% 48%, #6ED8A3 50%, #FEFA84 100%);
-    padding-block: 6px;
-    padding-inline: 25px;
-    border: none;
-    border-radius: 20px 80px 20px 80px;
-    font-family: var(--black);
-    font-size: 1.5rem;
-    display: flex;
-    justify-self: center;
+  .button_control {
     margin-top: 8%;
   }
 
-  .tilmeld_button a {
-    text-decoration: none;
-    color: black;
-    -webkit-text-stroke: 1px rgb(0, 0, 0);
-    font-weight: 1000;
-  }
+.banner {
+  margin-top: 15%;
+}
 
-  .tilmeld_button:hover {
-    background: radial-gradient(ellipse 45% 95% at 52% 48%, #FEFA84 50%, #6ED8A3 100%);
-  }
-
-  .banner_control {
-    margin: 0;
-  }
-
-  .banner {
-    width: 100vw;
-  }
 </style>

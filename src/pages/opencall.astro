@@ -1,9 +1,194 @@
 ---
 import PageLayout from "../layouts/PageLayout.astro";
+import Backbtn from "../components/Backbtn.astro";
 ---
 
 <PageLayout title="Fetch Example" headline="An Example With Fetch" text="Soon you know">
-  <div>
-    <h1>HEJSA</h1>
+  <div class="back">
+    <Backbtn button_link="/#" />
+  </div>
+  <div class="hero_col">
+    <div class="opentext">
+      <h1>Open call</h1>
+      <p>Er du en upcoming artist, der gerne vil deltage i en professionel workshop og spille live. Ansøg her om at optræde til SKRU OP: For at blive udvalgt, SKAL du kunne deltage til alle workshopdage og optræden.</p>
+    </div>
+    <img class="heroimg" src="/images/still7done.jpg" alt="live photo" />
+  </div>
+  <h2>Workshopdage:</h2>
+  <div class="list_col">
+    <div>
+      <ul>
+        <li>
+          Dato. xx/xx - Stage- og perfomance coaching <br />
+          (11 - 16). V. Sofie Kallan
+        </li>
+        <li>
+          Dato xx/xx - Presse, komunikation og Booking <br />
+          (11 - 16). V. Stine Holt Dueholm
+        </li>
+        <li>
+          Dato xx/xx- Stage coach og Produktionsøver <br />
+          (10 - 18). V. Sofie Kallan
+        </li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li>
+          Dato xx/xx - Opfølgning og finpudsning <br />
+          (17 - 20).
+        </li>
+        <li>
+          Dato xx/xx- Koncert og performance! <br /> (Sæt hele dagen af)
+        </li>
+        <li>
+          Dato xx/xx - Evaluering og Tak for jeres bidrag <br />
+          (12 - 15).
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="star">
+    <img class="starimg" src="/images/Star .png" alt="star" />
+  </div>
+  <div class="formcontainer">
+    <h3>Tilmeld dig her:</h3>
+    <hr />
+    <div>
+      <div>
+        <form action="/action_page.php">
+          <label for="fname">First name:</label>
+          <br />
+          <input class="inputbox" type="text" id="fname" name="fname" value="John" />
+          <br />
+          <label for="lname">Last name:</label>
+          <br />
+          <input class="inputbox" type="text" id="lname" name="lname" value="Doe" />
+          <br />
+          <br />
+          <label for="lname">Last name:</label>
+          <br />
+          <input class="inputbox" type="text" id="lname" name="lname" value="Doe" />
+          <br />
+          <br />
+          <label for="lname">Last name:</label>
+          <br />
+          <input class="inputbox" type="text" id="lname" name="lname" value="Doe" />
+          <br />
+          <br />
+          <label for="lname">Last name:</label>
+          <br />
+          <input class="inputbox" type="text" id="lname" name="lname" value="Doe" />
+          <br />
+          <br />
+          <label for="lname">Last name:</label>
+          <br />
+          <input class="inputbox" type="text" id="lname" name="lname" value="Doe" />
+          <br />
+          <br />
+          <label for="lname">Last name:</label>
+          <br />
+          <input class="inputbox" type="text" id="lname" name="lname" value="Doe" />
+          <br />
+          <br />
+          <input type="submit" value="Submit" />
+        </form>
+      </div>
+      <div>
+        <img class="starimg" src="/images/Star .png" alt="star" />
+      </div>
+    </div>
   </div>
 </PageLayout>
+
+<style>
+  body {
+    padding-top: 10rem;
+  }
+
+  .back {
+    margin-bottom: 2rem;
+  }
+
+  .heroimg {
+    /* Her er hjemmesiden brugt til borderen om billedet
+                                    https://codyhouse.co/nuggets/css-gradient-borders */
+    background:
+      linear-gradient(white, white) padding-box,
+      linear-gradient(to bottom, #fffee9, #fffdb9, #6ed8a3) border-box;
+    border-radius: 40px 100px;
+    border: 8px solid transparent;
+  }
+
+  .opentext {
+    margin-bottom: 2rem;
+  }
+
+  h2 {
+    margin-top: 2rem;
+  }
+
+  ul {
+    color: white;
+    font-family: var(--black);
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+
+  li {
+    margin-block: 1rem;
+  }
+
+  .star {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 3rem;
+  }
+
+  .starimg {
+    width: 50px;
+  }
+
+  .formcontainer {
+    background:
+      linear-gradient(black, black) padding-box,
+      linear-gradient(to bottom, #fffee9, #fffdb9, #6ed8a3) border-box;
+    border-radius: 40px 100px;
+    border: 8px solid transparent;
+  }
+
+  .inputbox {
+    background:
+      linear-gradient(black, black) padding-box,
+      linear-gradient(to bottom, #fffee9, #fffdb9, #6ed8a3) border-box;
+    border-radius: 10px;
+    border: 8px solid transparent;
+    padding: 1rem;
+    color: white;
+    width: 100%;
+  }
+
+  label {
+    color: white;
+    font-family: var(--black);
+    font-weight: 600;
+  }
+
+  .formcontainer {
+    padding: 2rem;
+  }
+
+  @media screen and (min-width: 768px) {
+    .hero_col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .list_col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+  }
+</style>
