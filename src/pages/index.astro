@@ -47,6 +47,9 @@ import Button from "../components/Button.astro";
   <div>
     <Button button_link="/opencall" button_tekst="TILMELD MIG!"/>
   </div>
+  <div class="banner_control">
+  <img class="banner" src="/public/images/banner.webp" alt="Skru Op event banner">
+  </div>
 </PageLayout>
 
 <style>
@@ -173,5 +176,13 @@ import Button from "../components/Button.astro";
 
   .tilmeld_button:hover {
     background: radial-gradient(ellipse 45% 95% at 52% 48%, #FEFA84 50%, #6ED8A3 100%);
+  }
+
+  .banner_control {
+    margin: 0;
+  }
+
+  .banner {
+    width: 100vw;
   }
 </style>
