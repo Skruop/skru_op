@@ -19,7 +19,7 @@ import PageLayout from "../layouts/PageLayout.astro";
       <p>Vi har hidtil primært arbejdet med upcoming-artister, men platformen er også åben for mere etablerede navne. Det musikalske udtryk er vigtigere end artistens størrelse. Aktiviteterne omfatter koncerter, showcases, artistbooking, open calls, workshops og sparring om blandt andet liveperformance. Nogle projekter har fokus på artistudvikling, mens andre tager udgangspunkt i koncertoplevelsen. Konceptet er ikke bundet til en bestemt genre, by eller et bestemt spillested.</p>
     </div>
   </div>
-  <div class="columngrid">
+  <div>
     <img class="stjerne" src="public/images/Star .png" alt="stjerne ikon" />
   </div>
   <div class="columngrid">
@@ -28,19 +28,19 @@ import PageLayout from "../layouts/PageLayout.astro";
       <p>der udvikler og afvikler arrangementerne. Drivkraften er interessen for musik og ønsket om at skabe flere kulturelle muligheder. Samtidig er det en prioritet at skabe professionelle rammer for artisterne og honorere artister og fagpersoner, når budgettet tillader det. SKRU OP: præsenteres af Ionos Management.</p>
     </div>
     <div>
-      <img src="public/images/blob-om-os.png" alt="pink og gul blob med skru op logo" />
+      <img class="blob-right" src="public/images/blob-om-os.png" alt="pink og gul blob med skru op logo" />
     </div>
   </div>
   <div class="columngrid">
     <div>
-      <img src="public/images/greenyellowbeige_blob-om-os.png" alt="grøn gul beige blob" />
+      <img class="blob-left" src="public/images/greenyellowbeige_blob-om-os.png" alt="grøn gul beige blob" />
     </div>
     <div>
       <h2>Vi arbejder på at etablere en Street Host-scene på Vesterbro under Distortion i juni 2027.</h2>
       <p>Projektet vil give platformen mulighed for at indgå i et større eksisterende kulturarrangement og præsentere forskellige musikalske udtryk for et nyt publikum. Der er desuden dialog med GAME i Kolding om et muligt samarbejde i efteråret 2027. Her er ambitionen at kombinere GAME’s faciliteter og lokale fællesskaber med erfaringerne fra SKRU OP: inden for artistudvælgelse og koncertafvikling. Begge projekter er fortsat under udvikling, og hverken de konkrete datoer, formater eller den endelige rækkefølge er fastlagt.</p>
     </div>
   </div>
-  <div class="columngrid">
+  <div>
     <img class="stjerne" src="public/images/Star .png" alt="stjerne ikon" />
   </div>
   <div class="columngrid">
@@ -52,8 +52,8 @@ import PageLayout from "../layouts/PageLayout.astro";
       <p>Tidligere og nuværende samarbejdspartnere og støttegivere omfatter Ionos Management, Synagi, GUNST., Buhu Rage, RUSK, Amager Bio &amp; BETA, Amager Kulturpunkt, Ung Odense, Spillestedet – Ung Odense, Studenterhus Odense, Snabslanten, Amager Vest Lokaludvalg og Tuborgfondet (gennem GUNST.).</p>
     </div>
   </div>
-  <div class="columngrid">
-    <img src="public/images/sponsor-bar.png" alt="sponsor karrusel" />
+  <div>
+    <img class="karrusel" src="public/images/sponsor-bar.png" alt="sponsor karrusel" />
   </div>
 </PageLayout>
 
@@ -65,7 +65,19 @@ import PageLayout from "../layouts/PageLayout.astro";
     padding-bottom: 5rem;
   }
   .stjerne {
-    width: 20%;
+    width: auto;
+    margin: auto;
+  }
+  .karrusel {
+    
+  }
+
+  .blob-right {
+    transform: translateX(64px);
+  }
+
+  .blob-left {
+    margin-left: -62px;
   }
 
   @media screen and (min-width: 768px) {
