@@ -19,7 +19,9 @@ import PageLayout from "../layouts/PageLayout.astro";
       <p>Vi har hidtil primært arbejdet med upcoming-artister, men platformen er også åben for mere etablerede navne. Det musikalske udtryk er vigtigere end artistens størrelse. Aktiviteterne omfatter koncerter, showcases, artistbooking, open calls, workshops og sparring om blandt andet liveperformance. Nogle projekter har fokus på artistudvikling, mens andre tager udgangspunkt i koncertoplevelsen. Konceptet er ikke bundet til en bestemt genre, by eller et bestemt spillested.</p>
     </div>
   </div>
-  <div><img src="public/images/Star .png" alt="stjerne ikon"></div>
+  <div>
+    <img class="stjerne" src="public/images/Star .png" alt="stjerne ikon" />
+  </div>
   <div>
     <div>
       <h2>Bag SKRU OP: står en gruppe unge frivillige kulturaktører</h2>
@@ -36,4 +38,20 @@ import PageLayout from "../layouts/PageLayout.astro";
   div {
     padding-bottom: 5rem;
   }
+  .stjerne {
+    width: 20%;
+    
+  }
+
+      @media screen and (min-width: 768px) {
+.columngrid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+   
+
+.orderclass{
+    order: 2
+    ;
+}
+}
 </style>
