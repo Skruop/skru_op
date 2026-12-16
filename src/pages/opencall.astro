@@ -5,91 +5,93 @@ const { button_link } = Astro.props;
 ---
 
 <PageLayout title="Fetch Example" headline="An Example With Fetch" text="Soon you know">
-  <div class="back">
-    <Backbtn button_link="/#" />
-  </div>
-  <div class="hero_col">
-    <div class="opentext">
-      <h1>Open call</h1>
-      <p>Er du en upcoming artist, der gerne vil deltage i en professionel workshop og spille live. Ansøg her om at optræde til SKRU OP: For at blive udvalgt, SKAL du kunne deltage til alle workshopdage og optræden.</p>
+  <div class="all_spacer">
+    <div class="back">
+      <Backbtn button_link="/#" />
     </div>
-    <img class="heroimg" src="/images/still7done.webp" alt="live photo" />
-  </div>
-  <h2>Workshopdage:</h2>
-  <div class="list_col">
-    <div>
-      <ul>
-        <li>
-          Dato. xx/xx - Stage- og perfomance coaching <br />
-          (11 - 16). V. Sofie Kallan
-        </li>
-        <li>
-          Dato xx/xx - Presse, komunikation og Booking <br />
-          (11 - 16). V. Stine Holt Dueholm
-        </li>
-        <li>
-          Dato xx/xx- Stage coach og Produktionsøver <br />
-          (10 - 18). V. Sofie Kallan
-        </li>
-      </ul>
+    <div class="hero_col">
+      <div class="opentext">
+        <h1>Open call</h1>
+        <p>Er du en upcoming artist, der gerne vil deltage i en professionel workshop og spille live. Ansøg her om at optræde til SKRU OP: For at blive udvalgt, SKAL du kunne deltage til alle workshopdage og optræden.</p>
+      </div>
+      <img class="heroimg" src="/images/still7done.jpg" alt="live photo" />
     </div>
-    <div>
-      <ul>
-        <li>
-          Dato xx/xx - Opfølgning og finpudsning <br />
-          (17 - 20).
-        </li>
-        <li>
-          Dato xx/xx- Koncert og performance! <br /> (Sæt hele dagen af)
-        </li>
-        <li>
-          Dato xx/xx - Evaluering og Tak for jeres bidrag <br />
-          (12 - 15).
-        </li>
-      </ul>
+    <h2>Workshopdage:</h2>
+    <div class="list_col">
+      <div>
+        <ul>
+          <li>
+            Dato. xx/xx - Stage- og perfomance coaching <br />
+            (11 - 16). V. Sofie Kallan
+          </li>
+          <li>
+            Dato xx/xx - Presse, komunikation og Booking <br />
+            (11 - 16). V. Stine Holt Dueholm
+          </li>
+          <li>
+            Dato xx/xx- Stage coach og Produktionsøver <br />
+            (10 - 18). V. Sofie Kallan
+          </li>
+        </ul>
+      </div>
+      <div>
+        <ul>
+          <li>
+            Dato xx/xx - Opfølgning og finpudsning <br />
+            (17 - 20).
+          </li>
+          <li>
+            Dato xx/xx- Koncert og performance! <br /> (Sæt hele dagen af)
+          </li>
+          <li>
+            Dato xx/xx - Evaluering og Tak for jeres bidrag <br />
+            (12 - 15).
+          </li>
+        </ul>
+      </div>
     </div>
-  </div>
-  <div class="star">
-    <img class="starimg" src="/images/star.avif" alt="star" />
-  </div>
-  <div class="formcontainer">
-    <h3>Tilmeld dig her:</h3>
-    <hr />
-    <div class="formcol">
-      <fieldset class="grid-parent">
-        <legend>Group name</legend>
-        <div class="formflex">
-          <label for="first_row_input">*NAVN/ KUNSTNER NAVN</label>
-          <input class="inputbox" type="text" id="first_row_input" />
+    <div class="star">
+      <img class="starimg" src="/images/Star .png" alt="star" />
+    </div>
+    <div class="formcontainer">
+      <h3>Tilmeld dig her:</h3>
+      <hr />
+      <div class="formcol">
+        <fieldset class="grid-parent">
+          <legend>Group name</legend>
+          <div class="formflex">
+            <label for="first_row_input">*NAVN/ KUNSTNER NAVN</label>
+            <input class="inputbox" type="text" id="first_row_input" />
+          </div>
+          <div class="formflex">
+            <label for="first_row_input">*GENRE</label>
+            <input class="inputbox" type="text" id="first_row_input" />
+          </div>
+          <div class="formflex">
+            <label for="first_row_input">*ANTAL BANDMEDLEMMER</label>
+            <input class="inputbox" type="text" id="first_row_input" />
+          </div>
+          <div class="formflex four">
+            <label for="first_row_input">*INDSEND MUSIK VIA LINK</label>
+            <input class="inputbox" type="text" id="first_row_input" />
+          </div>
+          <div class="formflex five">
+            <label for="first_row_input">*EMAIL</label>
+            <input class="inputbox" type="text" id="first_row_input" />
+          </div>
+          <div class="formflex six">
+            <label for="first_row_input">*TELEFON NUMMER</label>
+            <input class="inputbox" type="text" id="first_row_input" />
+          </div>
+          <div class="formflex seven">
+            <label for="first_row_input">EVT SPØRGESMÅL ELLER KOMMENTAR</label>
+            <input class="inputbox" type="text" id="first_row_input" />
+          </div>
+          <input class="submit_button" type="submit" value="SEND" />
+        </fieldset>
+        <div class="formstarcont">
+          <img class="starimgform" src="/images/Star .png" alt="star" />
         </div>
-        <div class="formflex">
-          <label for="first_row_input">*GENRE</label>
-          <input class="inputbox" type="text" id="first_row_input" />
-        </div>
-        <div class="formflex">
-          <label for="first_row_input">*ANTAL BANDMEDLEMMER</label>
-          <input class="inputbox" type="text" id="first_row_input" />
-        </div>
-        <div class="formflex four">
-          <label for="first_row_input">*INDSEND MUSIK VIA LINK</label>
-          <input class="inputbox" type="text" id="first_row_input" />
-        </div>
-        <div class="formflex five">
-          <label for="first_row_input">*EMAIL</label>
-          <input class="inputbox" type="text" id="first_row_input" />
-        </div>
-        <div class="formflex six">
-          <label for="first_row_input">*TELEFON NUMMER</label>
-          <input class="inputbox" type="text" id="first_row_input" />
-        </div>
-        <div class="formflex seven">
-          <label for="first_row_input">EVT SPØRGESMÅL ELLER KOMMENTAR</label>
-          <input class="inputbox" type="text" id="first_row_input" />
-        </div>
-        <input class="submit_button" type="submit" value="SEND" />
-      </fieldset>
-      <div class="formstarcont">
-        <img class="starimgform" src="/images/star.avif" alt="star" />
       </div>
     </div>
   </div>

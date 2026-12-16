@@ -7,39 +7,36 @@ const { button_link } = Astro.props;
 ---
 
 <PageLayout title="Fetch Example" headline="An Example With Fetch" text="Soon you know">
-  <div>
-<h1>EVENT ARKIV</h1>
-<p>Her kan du se vores tidligere events, line ups og billeder</p>
-<div class="card-elements">
-<EventCard arkiv_image="/public/images/event_1.avif" arkiv_dato="21. August" arkiv_year="2026"/>
-<EventCard arkiv_image="/public/images/event_2.avif" arkiv_dato="28. November" arkiv_year="2026"/>
-<EventCard arkiv_image="/public/images/event_3.avif" arkiv_dato="17. December" arkiv_year="2026"/>
-<EventCard arkiv_image="/public/images/event_4.avif" arkiv_dato="16. Januar" arkiv_year="2027"/>
-</div>
+  <div class="all_spacer">
+    <div>
+      <h1>EVENT ARKIV</h1>
+      <p>Her kan du se vores tidligere events, line ups og billeder</p>
+      <div class="card-elements">
+        <EventCard arkiv_image="/public/images/event_1.avif" arkiv_dato="21. August" arkiv_year="2026" />
+        <EventCard arkiv_image="/public/images/event_2.avif" arkiv_dato="28. November" arkiv_year="2026" />
+        <EventCard arkiv_image="/public/images/event_3.avif" arkiv_dato="17. December" arkiv_year="2026" />
+        <EventCard arkiv_image="/public/images/event_4.avif" arkiv_dato="16. Januar" arkiv_year="2027" />
+      </div>
+    </div>
   </div>
 </PageLayout>
 
 <style>
-
   @media screen and (min-width: 768px) {
-
-.card-elements{
-     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
-   gap: 2rem;
-   margin-bottom: 10rem;
-   margin-top: 5rem;
-}
-
+    .card-elements {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 10rem;
+      margin-top: 5rem;
+    }
   }
-    
-body{
+
+  body {
     padding-top: 10rem;
-}
-    
-.event-card{
+  }
+
+  .event-card {
     justify-items: center;
-}
-
+  }
 </style>
-
