@@ -62,6 +62,7 @@ import PageLayout from "../layouts/PageLayout.astro";
     padding-top: 10rem;
     position: relative;
   }
+
   div {
     padding-bottom: 2rem;
   }
@@ -71,10 +72,10 @@ import PageLayout from "../layouts/PageLayout.astro";
   }
 
   .blob-right {
-    width: 60%;
-    display: block;
-    margin-left: auto;
-    transform: none;
+    width: 50%;
+    right: 0;
+    position: absolute;
+    z-index: 1;
   }
 
   .blob-left {
@@ -88,6 +89,12 @@ import PageLayout from "../layouts/PageLayout.astro";
     height: auto;
   }
 
+  h2,
+  p {
+    position: relative;
+    z-index: 2;
+  }
+
   @media screen and (min-width: 768px) {
     .columngrid {
       display: grid;
@@ -97,6 +104,10 @@ import PageLayout from "../layouts/PageLayout.astro";
       .orderclass {
         order: 2;
       }
+    }
+    .blob-right {
+      width: 40%;
+      top: 22%;
     }
   }
 </style>
