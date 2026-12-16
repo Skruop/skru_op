@@ -16,11 +16,32 @@ import PageLayout from "../layouts/PageLayout.astro";
     </video>
     <img class="playlist_cover" src="/images/playlist_cover.webp" alt="Playlist cover">
     <div class="playlist_buttons_container">
-      <div class="playlist_buttons_position">
       <button class="playlist_buttons spotify_button"><a href="#">SPOTIFY</a></button>
       <button class="playlist_buttons"><a href="#">APPLE MUSIC</a></button>
-      </div>
     </div>
+  </div>
+  <div class="artist_header">
+  <img class="star" src="/images/Star .png" alt="Hvid stjerne logo">
+  <h2>ARTSITERNE</h2>
+  <img class="star" src="/images/Star .png" alt="Hvid stjerne logo">
+  </div>
+  <div class="artist_content">
+    <img class="artist_image" src="/images/carlloyaboy_index.webp" alt="Artist billede af Carllo Yaboy">
+    <div class="artist_text">
+    <div>
+      <h3>CARLLO YABOY</h3>
+    </div>
+    <div>
+      <p>25-årige Carllo går under kunstnernavnet CARLLO YABOY. Hans lyd er afrobeat, og han skriver selv og spiller i øvrigt på alt fra cello til bas og er udvalgt til P3's Næste...</p>
+    </div>
+    </div>
+  </div>
+  <div class="tilmeld_tekst">
+    <p>Er det dig vi skal høre næste gang?</p>
+    <p>Meld dig til her</p>
+  </div>
+  <div>
+    <button class="tilmeld_button"><a href="#">TILMELD MIG!</a></button>
   </div>
 </PageLayout>
 
@@ -46,30 +67,21 @@ import PageLayout from "../layouts/PageLayout.astro";
     width: 100%;
   }
 
-  .playlist_container {
-    position: relative;
-  }
-
   .playlist_cover {
-    position: absolute;
-    top: 100px;
-    left: 30%;
+    display: flex;
+    margin-left: 30%;
+    margin-top: -70%;
+    margin-bottom: 5%;
     width: 40%;
   }
 
   .playlist_buttons_container {
-    position: relative;
+    display: flex;
+    justify-content: space-between;
   }
 
   .spotify_button a{
     padding-inline: 20px;
-  }
-
-  .playlist_buttons_position {
-    display: flex;
-    gap: 3.2rem;
-    position: absolute;
-    bottom: 60px;
   }
 
   .playlist_buttons {
@@ -92,5 +104,68 @@ import PageLayout from "../layouts/PageLayout.astro";
   .playlist_buttons a:hover {
     color: white;
     -webkit-text-stroke: 1px rgb(255, 255, 255);
+  }
+
+  .artist_header {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    margin-top: 15%;
+    text-align: left;
+  }
+
+  .star {
+   width: 40px;
+  }
+
+  .artist_content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .artist_image {
+    margin: auto;
+    margin-block: 8% 7%;
+    width: 85%;
+    /* Her er hjemmesiden brugt til borderen om billedet 
+    https://codyhouse.co/nuggets/css-gradient-borders */
+    background: linear-gradient(white, white) padding-box,
+              linear-gradient(to bottom, #FFFEE9, #FFFDB9, #6ED8A3) border-box;
+    border-radius: 40px 100px;
+    border: 8px solid transparent;
+  }
+
+  .artist_text {
+   margin: 0px 28.5312px;
+   margin-bottom: 15%;
+  }
+
+ .tilmeld_tekst p {
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+
+  .tilmeld_button {
+    background: radial-gradient(ellipse 45% 95% at 52% 48%, #6ED8A3 50%, #FEFA84 100%);
+    padding-block: 6px;
+    padding-inline: 25px;
+    border: none;
+    border-radius: 20px 80px 20px 80px;
+    font-family: var(--black);
+    font-weight: 1000;
+    -webkit-text-stroke: 1px rgb(0, 0, 0);
+    font-size: 1.5rem;
+    
+  }
+
+  .tilmeld_button a {
+    text-decoration: none;
+    color: black;
+  }
+
+  .tilmeld_button:hover {
+    background: radial-gradient(ellipse 45% 95% at 52% 48%, #FEFA84 50%, #6ED8A3 100%);
   }
 </style>
