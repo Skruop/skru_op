@@ -30,7 +30,6 @@ import PageLayout from "../layouts/PageLayout.astro";
   <div>
     <h2 class="undervisertitel">DINE UNDERVISER</h2>
     <div class="teach_col">
-      <button>backleft</button>
       <div class="carousel">
         <div class="card">
           <img src="/images/eventsingle.png" alt="" />
@@ -48,7 +47,6 @@ import PageLayout from "../layouts/PageLayout.astro";
           <p>Stine er Head of Live Booking hos Prime Music, hvor hun er ansvarlig for bureauets artister på festivaler og spillesteder. Tidligere har Stine arbejdet for Roskilde Festival og været projektleder på Distortion. I dag arbejder hun blandt andet med navne som Berg, Kidd, Skammerens Døtre og Louis Jarto og beskæftiger sig med strategi, pitching, booking, kontraktforhandling, artistudvikling og liveshows. Hun har desuden selv en baggrund som musiker og DJ.</p>
         </div>
       </div>
-      <button>backright</button>
     </div>
   </div>
   <div class="tilmeldcta">
@@ -58,19 +56,66 @@ import PageLayout from "../layouts/PageLayout.astro";
   <div class="events">
     <h2>KOMMENDE EVENTS</h2>
     <div class="event_col">
-      <a href="">
-        <div class="singleevent_overlap">
-          <div class="eventinfo">
-            <h3 class="eventtitle">SKRU OP: AMAGER</h3>
-            <h4>R&B HIPHOP TRAP</h4>
-            <div class="eventblob_col">
-              <p class="datoevent">21. August 2026</p>
-              <img class="arrow" src="/img/arrow.svg" alt="arrow" />
+      <div class="eventcard">
+        <a href="">
+          <div class="singleevent_overlap">
+            <div class="eventinfo">
+              <h3 class="eventtitle">SKRU OP: AMAGER</h3>
+              <h4>R&B HIPHOP TRAP</h4>
+              <div class="eventblob_col">
+                <p class="datoevent">21. August 2026</p>
+                <img class="arrow" src="/img/arrow.svg" alt="arrow" />
+              </div>
             </div>
+            <img class="blob" src="/img/blueeventblob.svg" alt="event grafik blue blob" />
           </div>
-          <img class="blob" src="/img/blueeventblob.svg" alt="event grafik blue blob" />
-        </div>
-      </a>
+        </a>
+      </div>
+      <div class="eventcard">
+        <a href="">
+          <div class="singleevent_overlap">
+            <div class="eventinfo">
+              <h3 class="eventtitle">SKRU OP: AMAGER</h3>
+              <h4>R&B HIPHOP TRAP</h4>
+              <div class="eventblob_col">
+                <p class="datoevent">21. August 2026</p>
+                <img class="arrow" src="/img/arrow.svg" alt="arrow" />
+              </div>
+            </div>
+            <img class="blob" src="/img/redeventblob.svg" alt="event grafik blue blob" />
+          </div>
+        </a>
+      </div>
+      <div class="eventcard">
+        <a href="">
+          <div class="singleevent_overlap">
+            <div class="eventinfo">
+              <h3 class="eventtitle">SKRU OP: AMAGER</h3>
+              <h4>R&B HIPHOP TRAP</h4>
+              <div class="eventblob_col">
+                <p class="datoevent">21. August 2026</p>
+                <img class="arrow" src="/img/arrow.svg" alt="arrow" />
+              </div>
+            </div>
+            <img class="blob" src="/img/blueeventblob.svg" alt="event grafik blue blob" />
+          </div>
+        </a>
+      </div>
+      <div class="eventcard">
+        <a href="">
+          <div class="singleevent_overlap">
+            <div class="eventinfo">
+              <h3 class="eventtitle">SKRU OP: AMAGER</h3>
+              <h4>R&B HIPHOP TRAP</h4>
+              <div class="eventblob_col">
+                <p class="datoevent">21. August 2026</p>
+                <img class="arrow" src="/img/arrow.svg" alt="arrow" />
+              </div>
+            </div>
+            <img class="blob" src="/img/greeneventblob.svg" alt="event grafik blue blob" />
+          </div>
+        </a>
+      </div>
     </div>
   </div>
 </PageLayout>
@@ -126,8 +171,8 @@ import PageLayout from "../layouts/PageLayout.astro";
     width: 100%;
     display: flex;
     overflow-x: auto;
-    justify-content: center;
-    gap: 50px;
+
+    gap: 10px;
   }
 
   .card {
@@ -177,5 +222,14 @@ import PageLayout from "../layouts/PageLayout.astro";
 
   a {
     text-decoration: none;
+  }
+
+  .eventcard {
+    margin-top: 2rem;
+  }
+  @media screen and (min-width: 768px) {
+    .carousel {
+      justify-content: center;
+    }
   }
 </style>
