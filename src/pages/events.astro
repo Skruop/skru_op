@@ -2,16 +2,11 @@
 import PageLayout from "../layouts/PageLayout.astro";
 
 import Button from "../components/Button.astro";
-import Backbtn from "../components/Backbtn.astro";
-
-
 ---
 
 <PageLayout title="Fetch Example" headline="An Example With Fetch" text="Soon you know">
-   <div class="back">
-    <Backbtn button_link="/events" />
-  </div>
-<!-- <div class="events">   
+  <div class="all_spacer">
+    <!-- <div class="events">   
   
   <div class="eventcard">
         <a href="">
@@ -60,76 +55,76 @@ import Backbtn from "../components/Backbtn.astro";
       </div>
 
 </div> -->
-             <div class="events">
-    <h2 class="eventoverskrift">KOMMENDE EVENTS</h2>
-    <div class="event_col">
-      <div class="eventcard">
-        <a href="">
-          <div class="singleevent_overlap">
-            <div class="eventinfo">
-              <h3 class="eventtitle">SKRU OP: AMAGER</h3>
-              <h4>R&B HIPHOP TRAP</h4>
-              <div class="eventblob_col">
-                <p class="datoevent">21. August 2026</p>
-                <img class="arrow" src="/img/arrowblack.svg" alt="arrow" />
+    <div class="events">
+      <h2 class="eventoverskrift">KOMMENDE EVENTS</h2>
+      <div class="event_col">
+        <div class="eventcard">
+          <a href="/eventsingle">
+            <div class="singleevent_overlap">
+              <div class="eventinfo">
+                <h3 class="eventtitle">SKRU OP: AMAGER</h3>
+                <h4>R&B HIPHOP TRAP</h4>
+                <div class="eventblob_col">
+                  <p class="datoevent">21. August 2026</p>
+                  <img class="arrow" src="/img/arrowblack.svg" alt="arrow" />
+                </div>
               </div>
+              <img class="blob" src="/img/blueeventblob.svg" alt="event grafik blue blob" />
             </div>
-            <img class="blob" src="/img/blueeventblob.svg" alt="event grafik blue blob" />
-          </div>
-        </a>
-      </div>
-      <div class="eventcard">
-        <a href="">
-          <div class="singleevent_overlap">
-            <div class="eventinfo">
-              <h3 class="eventtitle">SKRU OP: ODENSE</h3>
-              <h4>POP HIPHOP</h4>
-              <div class="eventblob_col">
-                <p class="datoevent">28. November 2026</p>
-                <img class="arrow" src="/img/arrowblack.svg" alt="arrow" />
+          </a>
+        </div>
+        <div class="eventcard">
+          <a href="/eventsingle">
+            <div class="singleevent_overlap">
+              <div class="eventinfo">
+                <h3 class="eventtitle">SKRU OP: ODENSE</h3>
+                <h4>POP HIPHOP</h4>
+                <div class="eventblob_col">
+                  <p class="datoevent">28. November 2026</p>
+                  <img class="arrow" src="/img/arrowblack.svg" alt="arrow" />
+                </div>
               </div>
+              <img class="blob" src="/img/redeventblob.svg" alt="event grafik blue blob" />
             </div>
-            <img class="blob" src="/img/redeventblob.svg" alt="event grafik blue blob" />
-          </div>
-        </a>
-      </div>
-      <div class="eventcard">
-        <a href="">
-          <div class="singleevent_overlap">
-            <div class="eventinfo">
-              <h3 class="eventtitle">SKRU OP: AMAGER</h3>
-              <h4>HIPHOP TRAP</h4>
-              <div class="eventblob_col">
-                <p class="datoevent">17. December 2026</p>
-                <img class="arrow" src="/img/arrowblack.svg" alt="arrow" />
+          </a>
+        </div>
+        <div class="eventcard">
+          <a href="/eventsingle">
+            <div class="singleevent_overlap">
+              <div class="eventinfo">
+                <h3 class="eventtitle">SKRU OP: AMAGER</h3>
+                <h4>HIPHOP TRAP</h4>
+                <div class="eventblob_col">
+                  <p class="datoevent">17. December 2026</p>
+                  <img class="arrow" src="/img/arrowblack.svg" alt="arrow" />
+                </div>
               </div>
+              <img class="blob" src="/img/blueeventblob.svg" alt="event grafik blue blob" />
             </div>
-            <img class="blob" src="/img/blueeventblob.svg" alt="event grafik blue blob" />
-          </div>
-        </a>
-      </div>
-      <div class="eventcard">
-        <a href="">
-          <div class="singleevent_overlap">
-            <div class="eventinfo">
-              <h3 class="eventtitle">SKRU OP: AARHUS</h3>
-              <h4>HIPHOP TRAP</h4>
-              <div class="eventblob_col">
-                <p class="datoevent">16. Januar 2027</p>
-                <img class="arrow" src="/img/arrowblack.svg" alt="arrow" />
+          </a>
+        </div>
+        <div class="eventcard">
+          <a href="/eventsingle">
+            <div class="singleevent_overlap">
+              <div class="eventinfo">
+                <h3 class="eventtitle">SKRU OP: AARHUS</h3>
+                <h4>HIPHOP TRAP</h4>
+                <div class="eventblob_col">
+                  <p class="datoevent">16. Januar 2027</p>
+                  <img class="arrow" src="/img/arrowblack.svg" alt="arrow" />
+                </div>
               </div>
+              <img class="blob" src="/img/greeneventblob.svg" alt="event grafik blue blob" />
             </div>
-            <img class="blob" src="/img/greeneventblob.svg" alt="event grafik blue blob" />
-          </div>
-        </a>
+          </a>
+        </div>
       </div>
     </div>
   </div>
 </PageLayout>
 
-
 <style>
- .eventblob_col {
+  .eventblob_col {
     display: grid;
     grid-template-columns: 3fr 1fr;
     gap: 10rem;
@@ -144,7 +139,7 @@ import Backbtn from "../components/Backbtn.astro";
     z-index: 3;
     margin-top: 2rem;
     /* Her er hjemmesiden brugt til borderen om billedet
-                 https://codyhouse.co/nuggets/css-gradient-borders */
+                  https://codyhouse.co/nuggets/css-gradient-borders */
     background:
       linear-gradient(rgba(255, 255, 255, 0), rgba(255, 255, 255, 0)) padding-box,
       linear-gradient(to bottom, #fffee9, #fffdb9, #6ed8a3) border-box;
@@ -164,12 +159,11 @@ import Backbtn from "../components/Backbtn.astro";
     font-weight: 1000;
   }
 
-    .datoevent {
+  .datoevent {
     font-size: 1.3rem;
     color: #080808;
   }
 
-  
   .eventtitle {
     color: #080808;
   }
@@ -180,7 +174,6 @@ import Backbtn from "../components/Backbtn.astro";
   body {
     padding-top: 10rem;
   }
- 
 
   .dato {
     margin-bottom: 1rem;
@@ -190,7 +183,6 @@ import Backbtn from "../components/Backbtn.astro";
     margin-top: 2rem;
   }
 
- 
   .singleevent_overlap {
     display: grid;
     grid-template-columns: 1fr;
@@ -218,18 +210,12 @@ import Backbtn from "../components/Backbtn.astro";
     margin-top: 2rem;
   }
 
-
-
   @media screen and (min-width: 768px) {
-
     .event_col {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 60px;
       padding-inline: 4rem;
     }
-  
-
   }
-
 </style>
