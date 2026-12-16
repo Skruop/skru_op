@@ -1,10 +1,13 @@
 ---
 import PageLayout from "../layouts/PageLayout.astro";
 import Button from "../components/Button.astro";
+import Backbtn from "../components/Backbtn.astro";
 ---
 
 <PageLayout title="Fetch Example" headline="An Example With Fetch" text="Soon you know">
-  <button>back</button>
+  <div class="back">
+    <Backbtn button_link="/events" />
+  </div>
   <div>
     <h1>SKRU OP: AMAGER</h1>
   </div>
@@ -123,6 +126,10 @@ import Button from "../components/Button.astro";
 </PageLayout>
 
 <style>
+  .back {
+    margin-bottom: 2rem;
+  }
+
   .eventblob_col {
     display: grid;
     grid-template-columns: 3fr 1fr;
@@ -147,9 +154,9 @@ import Button from "../components/Button.astro";
   body {
     padding-top: 10rem;
   }
-  .carlimit {
-    width: 30ch;
-  }
+  /* .carlimit {
+       width: 30ch;
+     } */
   .list_col {
     display: grid;
     grid-template-columns: 1fr 8fr;
@@ -165,16 +172,15 @@ import Button from "../components/Button.astro";
     margin-block: 1rem;
     width: 80%;
     /* Her er hjemmesiden brugt til borderen om billedet
-            https://codyhouse.co/nuggets/css-gradient-borders */
+                 https://codyhouse.co/nuggets/css-gradient-borders */
     background:
       linear-gradient(white, white) padding-box,
       linear-gradient(to bottom, #fffee9, #fffdb9, #6ed8a3) border-box;
     border-radius: 40px 100px;
     border: 8px solid transparent;
   }
-  h1 {
-    width: 13ch;
-  }
+  /* h1 {
+  } */
 
   .dato {
     margin-bottom: 1rem;
@@ -235,7 +241,7 @@ import Button from "../components/Button.astro";
     z-index: 3;
     margin-top: 2rem;
     /* Her er hjemmesiden brugt til borderen om billedet
-            https://codyhouse.co/nuggets/css-gradient-borders */
+                 https://codyhouse.co/nuggets/css-gradient-borders */
     background:
       linear-gradient(rgba(255, 255, 255, 0), rgba(255, 255, 255, 0)) padding-box,
       linear-gradient(to bottom, #fffee9, #fffdb9, #6ed8a3) border-box;
@@ -253,10 +259,10 @@ import Button from "../components/Button.astro";
     grid-column: 1;
     grid-row: 1;
     z-index: 0;
-    width: 100%;
+    /* width: 1rem; */
   }
 
-  a {
+  .eventcard a {
     text-decoration: none;
   }
 
@@ -266,7 +272,7 @@ import Button from "../components/Button.astro";
 
   .underviser_img {
     /* Her er hjemmesiden brugt til borderen om billedet
-            https://codyhouse.co/nuggets/css-gradient-borders */
+                 https://codyhouse.co/nuggets/css-gradient-borders */
     background:
       linear-gradient(white, white) padding-box,
       linear-gradient(to bottom, #fffee9, #fffdb9, #6ed8a3) border-box;
@@ -297,6 +303,10 @@ import Button from "../components/Button.astro";
       grid-template-columns: 1fr 1fr;
       gap: 60px;
       padding-inline: 4rem;
+    }
+
+    h1 {
+      display: block;
     }
   }
 </style>
