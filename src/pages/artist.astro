@@ -1,5 +1,7 @@
 ---
 import PageLayout from "../layouts/PageLayout.astro";
+
+import Button from "../components/Button.astro";
 ---
 
 <PageLayout title="Fetch Example" headline="An Example With Fetch" text="Soon you know">
@@ -8,7 +10,7 @@ import PageLayout from "../layouts/PageLayout.astro";
 <div class="columngrid">
     <div class="orderclass">
     <img class="img" src="/public/img/carlloyaboy.png" alt="Carllo yaboy på scene til Skru op event">
-    <button class="igknap">FØLG PÅ INSTAGRAM</button>
+   <Button button_link="https://www.instagram.com/skru.op/" button_tekst="FØLG PÅ INSTAGRAM"/>
    </div>
 
    <div>
@@ -31,9 +33,10 @@ import PageLayout from "../layouts/PageLayout.astro";
 </div>
  <div class="tilmeld">
  <p>Er det dig vi skal høre næste gang? meld dig til her</p>
-
-<button class="knap">TILMELD MIG!</button>
-
+ 
+<div class="igknap">
+   <Button button_link="/opencall" button_tekst="TILMELD MIG!"/>
+</div>
 </div>
 
 </div>
@@ -80,7 +83,7 @@ margin-left: 32rem;}
 }
 
 .igknap{
-margin-left: 20rem;
+margin-right: 4rem;
 
 }
     }
