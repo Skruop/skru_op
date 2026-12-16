@@ -6,7 +6,7 @@ import Button from "../components/Button.astro";
 ---
 
 <PageLayout title="Fetch Example" headline="An Example With Fetch" text="Soon you know">
-<div>   
+<!-- <div class="events">   
   
   <div class="eventcard">
         <a href="">
@@ -54,8 +54,72 @@ import Button from "../components/Button.astro";
         </a>
       </div>
 
-</div>
-            
+</div> -->
+             <div class="events">
+    <h2 class="eventoverskrift">KOMMENDE EVENTS</h2>
+    <div class="event_col">
+      <div class="eventcard">
+        <a href="">
+          <div class="singleevent_overlap">
+            <div class="eventinfo">
+              <h3 class="eventtitle">SKRU OP: AMAGER</h3>
+              <h4>R&B HIPHOP TRAP</h4>
+              <div class="eventblob_col">
+                <p class="datoevent">21. August 2026</p>
+                <img class="arrow" src="/img/arrowblack.svg" alt="arrow" />
+              </div>
+            </div>
+            <img class="blob" src="/img/blueeventblob.svg" alt="event grafik blue blob" />
+          </div>
+        </a>
+      </div>
+      <div class="eventcard">
+        <a href="">
+          <div class="singleevent_overlap">
+            <div class="eventinfo">
+              <h3 class="eventtitle">SKRU OP: ODENSE</h3>
+              <h4>POP HIPHOP</h4>
+              <div class="eventblob_col">
+                <p class="datoevent">28. November 2026</p>
+                <img class="arrow" src="/img/arrowblack.svg" alt="arrow" />
+              </div>
+            </div>
+            <img class="blob" src="/img/redeventblob.svg" alt="event grafik blue blob" />
+          </div>
+        </a>
+      </div>
+      <div class="eventcard">
+        <a href="">
+          <div class="singleevent_overlap">
+            <div class="eventinfo">
+              <h3 class="eventtitle">SKRU OP: AMAGER</h3>
+              <h4>HIPHOP TRAP</h4>
+              <div class="eventblob_col">
+                <p class="datoevent">17. December 2026</p>
+                <img class="arrow" src="/img/arrowblack.svg" alt="arrow" />
+              </div>
+            </div>
+            <img class="blob" src="/img/blueeventblob.svg" alt="event grafik blue blob" />
+          </div>
+        </a>
+      </div>
+      <div class="eventcard">
+        <a href="">
+          <div class="singleevent_overlap">
+            <div class="eventinfo">
+              <h3 class="eventtitle">SKRU OP: AARHUS</h3>
+              <h4>HIPHOP TRAP</h4>
+              <div class="eventblob_col">
+                <p class="datoevent">16. Januar 2027</p>
+                <img class="arrow" src="/img/arrowblack.svg" alt="arrow" />
+              </div>
+            </div>
+            <img class="blob" src="/img/greeneventblob.svg" alt="event grafik blue blob" />
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
 </PageLayout>
 
 
@@ -63,16 +127,48 @@ import Button from "../components/Button.astro";
  .eventblob_col {
     display: grid;
     grid-template-columns: 3fr 1fr;
+    gap: 10rem;
   }
   .arrow {
     width: 4rem;
   }
 
- 
+  .eventinfo {
+    grid-column: 1;
+    grid-row: 1;
+    z-index: 3;
+    margin-top: 2rem;
+    /* Her er hjemmesiden brugt til borderen om billedet
+                 https://codyhouse.co/nuggets/css-gradient-borders */
+    background:
+      linear-gradient(rgba(255, 255, 255, 0), rgba(255, 255, 255, 0)) padding-box,
+      linear-gradient(to bottom, #fffee9, #fffdb9, #6ed8a3) border-box;
+    border-radius: 40px 100px;
+    border: 8px solid transparent;
+    height: 160px;
+    padding-inline: 1rem;
+  }
+
+  h4 {
+    color: black;
+    font-family: var(--black);
+    font-size: 1.5rem;
+  }
   .eventtitle {
     font-size: 2rem;
     font-weight: 1000;
   }
+
+    .datoevent {
+    font-size: 1.3rem;
+    color: #080808;
+  }
+
+  
+  .eventtitle {
+    color: #080808;
+  }
+
   .datoevent {
     font-size: 1.3rem;
   }
