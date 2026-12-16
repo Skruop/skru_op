@@ -3,33 +3,179 @@ import PageLayout from "../layouts/PageLayout.astro";
 ---
 
 <PageLayout title="Fetch Example" headline="An Example With Fetch" text="Soon you know">
+  <button>back</button>
   <div>
     <h1>SKRU OP: AMAGER</h1>
   </div>
   <div class="col_2">
     <div>
-      <img src="/images/eventsingle.png" alt="workshop image" />
+      <img class="heroimg" src="/images/eventsingle.png" alt="workshop image" />
     </div>
     <div>
       <div>
         <h2>Processen</h2>
-        <p>November 2026</p>
+        <p class="dato">November 2026</p>
         <p>SKRU OP: Tager til Studenterhus Odense. I dette event projekt har vi stort fokus på artisternes udvikling mod koncerten. Derfor vil Du/I skulle igennem workshops, undervisning, individuel sparring, performance udvikling og til sidst en afsluttende showcase.</p>
       </div>
       <div class="list_col">
-        <img src="" alt="" />
+        <img src="/images/Star .png" alt="star" />
         <h3>Du lærer at stå stærkere på scenen</h3>
-        <img src="" alt="" />
+        <img src="/images/Star .png" alt="star" />
         <h3>Hvordan du får flere koncerter</h3>
-        <img src="" alt="" />
+        <img src="/images/Star .png" alt="star" />
         <h3>Insider viden om bookings processen</h3>
       </div>
+    </div>
+  </div>
+  <div>
+    <h2 class="undervisertitel">DINE UNDERVISER</h2>
+    <div class="teach_col">
+      <button>backleft</button>
+      <div class="carousel">
+        <div class="card">
+          <img src="/images/eventsingle.png" alt="" />
+          <h3>JEPPE APPEL</h3>
+          <p>Jeppe Engelbrecht Appel er professionel musikproducer og uddannet fra den elektroniske musiklinje på Syddansk Musikkonservatorium i Esbjerg.I dag arbejder han professionelt som producer med tilknytning til Glass Music og har credits med bl.a. Andreas Odbjerg, KIDD, USSEL, Malte Ebert, SVEA S og Skammerens Døtre. kflow og viser, hvordan han arbejder med idéer, hooks, arrangement, vocal production og de beslutninger, der får et track helt i mål.</p>
+        </div>
+        <div class="card">
+          <img src="/images/eventsingle.png" alt="" />
+          <h3>SOFIE KALLAN</h3>
+          <p>Sofie Kallan arbejder som performancecoach, hvor hun hjælper artister til at stå stærkere på scenen.Hun har arbejdet med artister som Pil, Mille og Berg og staget koncerter på venues som Royal Arena, Orange Scene og Store Vega.Samtidig har hun lavet talentudvikling med MGK, Jazz Danmark og Bandakademiet ifm. Karrierekanonen.</p>
+        </div>
+        <div class="card">
+          <img src="/images/eventsingle.png" alt="" />
+          <h3>STINE DUEHOLM</h3>
+          <p>Stine er Head of Live Booking hos Prime Music, hvor hun er ansvarlig for bureauets artister på festivaler og spillesteder. Tidligere har Stine arbejdet for Roskilde Festival og været projektleder på Distortion. I dag arbejder hun blandt andet med navne som Berg, Kidd, Skammerens Døtre og Louis Jarto og beskæftiger sig med strategi, pitching, booking, kontraktforhandling, artistudvikling og liveshows. Hun har desuden selv en baggrund som musiker og DJ.</p>
+        </div>
+      </div>
+      <button>backright</button>
+    </div>
+  </div>
+  <div class="tilmeldcta">
+    <p class="ctatekst">Er det dig vi skal høre næste gang? Meld dig til her</p>
+    <button>tilmed mig!</button>
+  </div>
+  <div class="events">
+    <h2>KOMMENDE EVENTS</h2>
+    <div class="event_col">
+      <a href="">
+        <div class="singleevent_overlap">
+          <div class="eventinfo">
+            <h3 class="eventtitle">SKRU OP: AMAGER</h3>
+            <h4>R&B HIPHOP TRAP</h4>
+            <div class="eventblob_col">
+              <p class="datoevent">21. August 2026</p>
+              <img class="arrow" src="/img/arrow.svg" alt="arrow" />
+            </div>
+          </div>
+          <img class="blob" src="/img/blueeventblob.svg" alt="event grafik blue blob" />
+        </div>
+      </a>
     </div>
   </div>
 </PageLayout>
 
 <style>
+  .eventblob_col {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+  }
+  .arrow {
+    width: 4rem;
+  }
+
+  h4 {
+    color: white;
+    font-family: var(--black);
+    font-size: 1.5rem;
+  }
+  .eventtitle {
+    font-size: 2rem;
+    font-weight: 1000;
+  }
+  .datoevent {
+    font-size: 1.3rem;
+  }
   body {
     padding-top: 10rem;
+  }
+
+  .list_col {
+    display: grid;
+    grid-template-columns: 1fr 8fr;
+    gap: 10px;
+    margin-top: 1rem;
+    margin-bottom: 5rem;
+  }
+  h3 {
+    padding-top: 10px;
+  }
+
+  .heroimg {
+    margin-block: 1rem;
+  }
+  h1 {
+    width: 13ch;
+  }
+
+  .dato {
+    margin-bottom: 1rem;
+  }
+
+  .carousel {
+    width: 100%;
+    display: flex;
+    overflow-x: auto;
+    justify-content: center;
+    gap: 50px;
+  }
+
+  .card {
+    flex: 0 0 20em;
+  }
+
+  .tilmeldcta {
+    margin-top: 4rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+
+  .ctatekst {
+    text-align: center;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+  }
+
+  .events {
+    margin-top: 2rem;
+  }
+
+  .event_col {
+    margin-top: 2rem;
+  }
+
+  .singleevent_overlap {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+  }
+
+  .eventinfo {
+    grid-column: 1;
+    grid-row: 1;
+    z-index: 3;
+    margin-top: 2rem;
+  }
+
+  .blob {
+    grid-column: 1;
+    grid-row: 1;
+    z-index: 0;
+  }
+
+  a {
+    text-decoration: none;
   }
 </style>
