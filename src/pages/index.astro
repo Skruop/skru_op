@@ -2,17 +2,21 @@
 import PageLayout from "../layouts/PageLayout.astro";
 
 import Button from "../components/Button.astro";
+
+import ArtistCard from "../components/Artistcard.astro";
 const { button_link } = Astro.props;
 ---
 
 <PageLayout title="Fetch Example" headline="An Example With Fetch" text="Soon you know">
   <div class="all_spacer">
+    <div class="grid_1_1">
   <div>
     <img class="blob_logo" src="/img/blob_logo.svg" alt="logo med blå gradient blob bag ved">
   </div>
-  <div>
+  <div class="index-start_tekst">
     <h1>VI BRINGER DEN MUSISKE UNDEGRUND TIL DIG</h1>
     <p>Vi er en uafhængig, frivilligdrevet musik- og kulturplatform, der arbejder for at skabe mere plads til forskellige genrer og musikalske udtryk i Danmark.</p>
+  </div>
   </div>
   <div class="playlist_container">
     <video autoplay muted loop class="index_video">
@@ -29,16 +33,13 @@ const { button_link } = Astro.props;
   <h2>ARTSITERNE</h2>
   <img class="star" src="/images/Star .png" alt="Hvid stjerne logo">
   </div>
-  <div class="artist_content">
-    <img class="artist_image" src="/images/carlloyaboy_index.webp" alt="Artist billede af Carllo Yaboy">
-    <div class="artist_text">
-    <div>
-      <h3>CARLLO YABOY</h3>
-    </div>
-    <div>
-      <p>25-årige Carllo går under kunstnernavnet CARLLO YABOY. Hans lyd er afrobeat, og han skriver selv og spiller i øvrigt på alt fra cello til bas og er udvalgt til P3's Næste...</p>
-    </div>
-    </div>
+  <div class="grid_1-1-1">
+  <ArtistCard artist_image="/images/carlloyaboy_index.webp" image_alt="Artist billede af Carllo Yaboy" artist_navn="CARLLO YABOY" artist_tekst="25-årige Carllo går under kunstnernavnet CARLLO YABOY. Hans lyd er afrobeat, og han skriver selv og spiller i øvrigt på alt fra cello til bas og er udvalgt til P3's Næste..."/>
+  <ArtistCard artist_image="/images/carlloyaboy_index.webp" image_alt="Artist billede af Carllo Yaboy" artist_navn="BAKLAMA" artist_tekst="25-årige Carllo går under kunstnernavnet CARLLO YABOY. Hans lyd er afrobeat, og han skriver selv og spiller i øvrigt på alt fra cello til bas og er udvalgt til P3's Næste..."/>
+  <ArtistCard artist_image="/images/carlloyaboy_index.webp" image_alt="Artist billede af Carllo Yaboy" artist_navn="CARLLO YABOY" artist_tekst="25-årige Carllo går under kunstnernavnet CARLLO YABOY. Hans lyd er afrobeat, og han skriver selv og spiller i øvrigt på alt fra cello til bas og er udvalgt til P3's Næste..."/>
+  <ArtistCard artist_image="/images/carlloyaboy_index.webp" image_alt="Artist billede af Carllo Yaboy" artist_navn="CARLLO YABOY" artist_tekst="25-årige Carllo går under kunstnernavnet CARLLO YABOY. Hans lyd er afrobeat, og han skriver selv og spiller i øvrigt på alt fra cello til bas og er udvalgt til P3's Næste..."/>
+  <ArtistCard artist_image="/images/carlloyaboy_index.webp" image_alt="Artist billede af Carllo Yaboy" artist_navn="CARLLO YABOY" artist_tekst="25-årige Carllo går under kunstnernavnet CARLLO YABOY. Hans lyd er afrobeat, og han skriver selv og spiller i øvrigt på alt fra cello til bas og er udvalgt til P3's Næste..."/>
+  <ArtistCard artist_image="/images/carlloyaboy_index.webp" image_alt="Artist billede af Carllo Yaboy" artist_navn="CARLLO YABOY" artist_tekst="25-årige Carllo går under kunstnernavnet CARLLO YABOY. Hans lyd er afrobeat, og han skriver selv og spiller i øvrigt på alt fra cello til bas og er udvalgt til P3's Næste..."/>
   </div>
   <div class="tilmeld_tekst">
     <p>Er det dig vi skal høre næste gang?</p>
@@ -53,9 +54,11 @@ const { button_link } = Astro.props;
   </div>
   <div class="all_spacer">
     <div class="button_control">
-    <Button button_link="/opencall" button_tekst="LÆS OM NÆSTE EVENT"/>
+    <Button button_link="/opencall" button_tekst="LÆS OM NÆSTE EVENT →"/>
   </div>
   </div>
+  <h3 class="sponsorer">Sponsorer</h3>
+  <img class="sponsorer_karrusel" src="/public/images/sponsor-bar.png" alt="Bevægende sponsor karrusel">
 </PageLayout>
 
 <style>
@@ -77,15 +80,17 @@ const { button_link } = Astro.props;
   }
 
   .index_video {
-    width: 100%;
+    display: flex;
+    justify-self: center;
+    width: 120%;
   }
 
   .playlist_cover {
     display: flex;
-    margin-left: 30%;
-    margin-top: -70%;
+    justify-self: center;
+    margin-top: -80%;
     margin-bottom: 5%;
-    width: 40%;
+    width: 45%;
   }
 
   .playlist_buttons_container {
@@ -131,29 +136,6 @@ const { button_link } = Astro.props;
    width: 40px;
   }
 
-  .artist_content {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .artist_image {
-    margin: auto;
-    margin-block: 8% 7%;
-    width: 85%;
-    /* Her er hjemmesiden brugt til borderen om billedet 
-    https://codyhouse.co/nuggets/css-gradient-borders */
-    background: linear-gradient(white, white) padding-box,
-              linear-gradient(to bottom, #FFFEE9, #FFFDB9, #6ED8A3) border-box;
-    border-radius: 40px 100px;
-    border: 8px solid transparent;
-  }
-
-  .artist_text {
-   margin: 0px 28.5312px;
-   margin-bottom: 15%;
-  }
-
  .tilmeld_tekst p {
     text-align: center;
     font-size: 1.3rem;
@@ -165,7 +147,102 @@ const { button_link } = Astro.props;
   }
 
 .banner {
-  margin-top: 15%;
+  margin-top: 12%;
+  margin-bottom: 8%;
 }
+
+.sponsorer {
+  margin-left: 2rem;
+  margin-top: 18%;
+  margin-bottom: 13%;
+}
+
+.sponsorer_karrusel {
+  margin-bottom: 12%;
+}
+
+ @media screen and (min-width: 768px) {
+.all_spacer {
+  margin-inline: 8rem;
+}
+
+  .grid_1_1 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+   .blob_logo {
+    width: 60%;¨
+    margin-right: 0;
+    margin-bottom: 1.5rem;
+  }
+
+  .index-start_tekst {
+    margin-inline: auto;
+  }
+
+  .index-start_tekst p {
+    width: 48ch;
+  }
+
+    .index_video {
+    display: flex;
+    justify-self: center;
+    width: 65%;
+  }
+
+   .playlist_cover {
+    display: flex;
+    justify-self: center;
+    margin-top: -48%;
+    margin-bottom: 5%;
+    width: 27%;
+  }
+
+  .playlist_buttons_container {
+    display: flex;
+    justify-content: center;
+    gap: 4.5rem;
+  }
+
+  .spotify_button a{
+    padding-inline: 40px;
+  }
+
+  .playlist_buttons {
+    background: radial-gradient(ellipse at top,#2B8CFF, #7CB7FF, #B8D8FF, #FFFFFF);
+    padding-block: 5px;
+    padding-inline: 20px;
+    border: none;
+    border-radius: 20px 50px 50px 80px;
+    font-family: var(--black);
+    font-weight: 1000;
+    -webkit-text-stroke: 1px rgb(0, 0, 0);
+    font-size: 2rem;
+    margin-top: -15px;
+  }
+
+  .artist_header {
+    margin-top: 5%;
+  }
+
+  h2 {
+  color: white;
+  font-family: var(--black);
+  font-size: 6rem;
+  font-weight: 1000;
+}
+
+.star {
+   width: 80px;
+  }
+
+  .grid_1-1-1 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+ }
 
 </style>
