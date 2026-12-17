@@ -4,92 +4,146 @@ import PageLayout from "../layouts/PageLayout.astro";
 import Button from "../components/Button.astro";
 
 import ArtistCard from "../components/Artistcard.astro";
-const { button_link } = Astro.props;
+
+const url = "https://ukwuqcfnupgkottqykxt.supabase.co/rest/v1/";
+const tabel = "artist";
+
+const key = "sb_publishable_95D-jCrQZFYaDCktfIqZOA_7b8uzAFo";
+
+const options = {
+  headers: {
+    apikey: key,
+  },
+};
+
+const response = await fetch(url + tabel, options);
+const artists = await response.json();
 ---
 
 <PageLayout title="Fetch Example" headline="An Example With Fetch" text="Soon you know">
   <div class="all_spacer">
     <div class="grid_1_1">
-  <div>
-    <img class="blob_logo" src="/img/blob_logo.svg" alt="logo med blå gradient blob bag ved">
-  </div>
-  <div class="index-start_tekst">
-    <h1>VI BRINGER DEN MUSISKE UNDEGRUND TIL DIG</h1>
-    <p>Vi er en uafhængig, frivilligdrevet musik- og kulturplatform, der arbejder for at skabe mere plads til forskellige genrer og musikalske udtryk i Danmark.</p>
-  </div>
-  </div>
-  <div class="playlist_container">
-    <video autoplay muted loop class="index_video">
-      <source src="/video/greenloop.mp4" type="video/mp4">
-    </video>
-    <img class="playlist_cover" src="/images/playlist_cover.webp" alt="Playlist cover">
-    <div class="playlist_buttons_container">
-      <button class="playlist_buttons spotify_button"><a href="#">SPOTIFY</a></button>
-      <button class="playlist_buttons"><a href="#">APPLE MUSIC</a></button>
+      <div>
+        <img class="blob_logo" src="/img/blob_logo.svg" alt="logo med blå gradient blob bag ved" />
+      </div>
+      <div class="index-start_tekst">
+        <h1>VI BRINGER DEN MUSISKE UNDEGRUND TIL DIG</h1>
+        <p>Vi er en uafhængig, frivilligdrevet musik- og kulturplatform, der arbejder for at skabe mere plads til forskellige genrer og musikalske udtryk i Danmark.</p>
+      </div>
+    </div>
+    <div class="playlist_container">
+      <video autoplay muted loop class="index_video">
+        <source src="/video/greenloop.mp4" type="video/mp4" />
+      </video>
+      <img class="playlist_cover" src="/images/playlist_cover.webp" alt="Playlist cover" />
+      <div class="playlist_buttons_container">
+        <button class="playlist_buttons spotify_button">
+          <a href="#">SPOTIFY</a>
+        </button>
+        <button class="playlist_buttons">
+          <a href="#">APPLE MUSIC</a>
+        </button>
+      </div>
+    </div>
+    <div class="artist_header">
+      <img class="star" src="public/images/star.svg" alt="Hvid stjerne logo" />
+      <h2>ARTSITERNE</h2>
+      <img class="star" src="public/images/star.svg" alt="Hvid stjerne logo" />
+    </div>
+    <div class="grid_1-1-1">
+      {artists.map((artist) => {
+        return <ArtistCard data={artist} />;
+      })}
+    </div>
+    <div class="tilmeld_tekst">
+      <p>Er det dig vi skal høre næste gang?</p>
+      <p>Meld dig til her</p>
+    </div>
+    <div class="button_control">
+      <Button button_link="/opencall" button_tekst="TILMELD MIG!" />
     </div>
   </div>
-  <div class="artist_header">
-  <img class="star" src="public/images/star.svg" alt="Hvid stjerne logo">
-  <h2>ARTSITERNE</h2>
-  <img class="star" src="public/images/star.svg" alt="Hvid stjerne logo">
-  </div>
-  <div class="grid_1-1-1">
-  <ArtistCard artist_image="/images/carlloyaboy_index.webp" image_alt="Artist billede af Carllo Yaboy" artist_navn="CARLLO YABOY" artist_tekst="25-årige Carllo går under kunstnernavnet CARLLO YABOY. Hans lyd er afrobeat, og han skriver selv og spiller i øvrigt på alt fra cello til bas og er udvalgt til P3's Næste..."/>
-  <ArtistCard artist_image="/images/carlloyaboy_index.webp" image_alt="Artist billede af Carllo Yaboy" artist_navn="BAKLAMA" artist_tekst="25-årige Carllo går under kunstnernavnet CARLLO YABOY. Hans lyd er afrobeat, og han skriver selv og spiller i øvrigt på alt fra cello til bas og er udvalgt til P3's Næste..."/>
-  <ArtistCard artist_image="/images/carlloyaboy_index.webp" image_alt="Artist billede af Carllo Yaboy" artist_navn="CARLLO YABOY" artist_tekst="25-årige Carllo går under kunstnernavnet CARLLO YABOY. Hans lyd er afrobeat, og han skriver selv og spiller i øvrigt på alt fra cello til bas og er udvalgt til P3's Næste..."/>
-  <ArtistCard artist_image="/images/carlloyaboy_index.webp" image_alt="Artist billede af Carllo Yaboy" artist_navn="CARLLO YABOY" artist_tekst="25-årige Carllo går under kunstnernavnet CARLLO YABOY. Hans lyd er afrobeat, og han skriver selv og spiller i øvrigt på alt fra cello til bas og er udvalgt til P3's Næste..."/>
-  <ArtistCard artist_image="/images/carlloyaboy_index.webp" image_alt="Artist billede af Carllo Yaboy" artist_navn="CARLLO YABOY" artist_tekst="25-årige Carllo går under kunstnernavnet CARLLO YABOY. Hans lyd er afrobeat, og han skriver selv og spiller i øvrigt på alt fra cello til bas og er udvalgt til P3's Næste..."/>
-  <ArtistCard artist_image="/images/carlloyaboy_index.webp" image_alt="Artist billede af Carllo Yaboy" artist_navn="CARLLO YABOY" artist_tekst="25-årige Carllo går under kunstnernavnet CARLLO YABOY. Hans lyd er afrobeat, og han skriver selv og spiller i øvrigt på alt fra cello til bas og er udvalgt til P3's Næste..."/>
-  </div>
-  <div class="tilmeld_tekst">
-    <p>Er det dig vi skal høre næste gang?</p>
-    <p>Meld dig til her</p>
-  </div>
-  <div class="button_control">
-    <Button button_link="/opencall" button_tekst="TILMELD MIG!"/>
-  </div>
-  </div>
   <div>
-  <img class="banner" src="/public/images/banner.webp" alt="Skru Op event banner">
+    <img class="banner" src="/public/images/banner.webp" alt="Skru Op event banner" />
   </div>
   <div class="all_spacer">
     <div class="button_control">
-    <Button button_link="/opencall" button_tekst="LÆS OM NÆSTE EVENT →"/>
-  </div>
+      <Button button_link="/opencall" button_tekst="LÆS OM NÆSTE EVENT →" />
+    </div>
   </div>
   <h3 class="sponsorer">Sponsorer</h3>
   <!-- Øverste sponsor karrusel mod højre -->
   <div class="carousel">
     <div class="group">
-      <div class="card"><img class="sponsor_logo" src="/public/img/tuborg.svg" alt="Tuborg logo"></div>
-      <div class="card"><img class="sponsor_logo" src="/public/img/ionos.svg" alt="Ionos Management logo"></div>
-      <div class="card"><img class="sponsor_logo_bigger" src="/public/img/buhu.svg" alt="Buhurage logo"></div>
-      <div class="card"><img class="sponsor_logo_smaller" src="/public/img/gunst.svg" alt="Gunst logo"></div>
-      <div class="card"><img class="sponsor_logo_bigger" src="/public/img/synagi.svg" alt="Synagi logo"></div>
+      <div class="card">
+        <img class="sponsor_logo" src="/public/img/tuborg.svg" alt="Tuborg logo" />
+      </div>
+      <div class="card">
+        <img class="sponsor_logo" src="/public/img/ionos.svg" alt="Ionos Management logo" />
+      </div>
+      <div class="card">
+        <img class="sponsor_logo_bigger" src="/public/img/buhu.svg" alt="Buhurage logo" />
+      </div>
+      <div class="card">
+        <img class="sponsor_logo_smaller" src="/public/img/gunst.svg" alt="Gunst logo" />
+      </div>
+      <div class="card">
+        <img class="sponsor_logo_bigger" src="/public/img/synagi.svg" alt="Synagi logo" />
+      </div>
     </div>
     <div aria-hidden="true" class="group">
-      <div class="card"><img class="sponsor_logo" src="/public/img/tuborg.svg" alt="Tuborg logo"></div>
-      <div class="card"><img class="sponsor_logo" src="/public/img/ionos.svg" alt="Ionos Management logo"></div>
-      <div class="card"><img class="sponsor_logo_bigger" src="/public/img/buhu.svg" alt="Buhurage logo"></div>
-      <div class="card"><img class="sponsor_logo_smaller" src="/public/img/gunst.svg" alt="Gunst logo"></div>
-      <div class="card"><img class="sponsor_logo_bigger" src="/public/img/synagi.svg" alt="Synagi logo"></div>
+      <div class="card">
+        <img class="sponsor_logo" src="/public/img/tuborg.svg" alt="Tuborg logo" />
+      </div>
+      <div class="card">
+        <img class="sponsor_logo" src="/public/img/ionos.svg" alt="Ionos Management logo" />
+      </div>
+      <div class="card">
+        <img class="sponsor_logo_bigger" src="/public/img/buhu.svg" alt="Buhurage logo" />
+      </div>
+      <div class="card">
+        <img class="sponsor_logo_smaller" src="/public/img/gunst.svg" alt="Gunst logo" />
+      </div>
+      <div class="card">
+        <img class="sponsor_logo_bigger" src="/public/img/synagi.svg" alt="Synagi logo" />
+      </div>
     </div>
   </div>
   <!-- Nederste sponsor karrusel mod venstre -->
   <div class="carousel-2">
     <div class="group-2">
-      <div class="card"><img class="sponsor_logo" src="/public/img/tuborg.svg" alt="Tuborg logo"></div>
-      <div class="card"><img class="sponsor_logo" src="/public/img/ionos.svg" alt="Ionos Management logo"></div>
-      <div class="card"><img class="sponsor_logo_bigger" src="/public/img/buhu.svg" alt="Buhurage logo"></div>
-      <div class="card"><img class="sponsor_logo_smaller" src="/public/img/gunst.svg" alt="Gunst logo"></div>
-      <div class="card"><img class="sponsor_logo_bigger" src="/public/img/synagi.svg" alt="Synagi logo"></div>
+      <div class="card">
+        <img class="sponsor_logo" src="/public/img/tuborg.svg" alt="Tuborg logo" />
+      </div>
+      <div class="card">
+        <img class="sponsor_logo" src="/public/img/ionos.svg" alt="Ionos Management logo" />
+      </div>
+      <div class="card">
+        <img class="sponsor_logo_bigger" src="/public/img/buhu.svg" alt="Buhurage logo" />
+      </div>
+      <div class="card">
+        <img class="sponsor_logo_smaller" src="/public/img/gunst.svg" alt="Gunst logo" />
+      </div>
+      <div class="card">
+        <img class="sponsor_logo_bigger" src="/public/img/synagi.svg" alt="Synagi logo" />
+      </div>
     </div>
     <div aria-hidden="true" class="group-2">
-      <div class="card"><img class="sponsor_logo" src="/public/img/tuborg.svg" alt="Tuborg logo"></div>
-      <div class="card"><img class="sponsor_logo" src="/public/img/ionos.svg" alt="Ionos Management logo"></div>
-      <div class="card"><img class="sponsor_logo_bigger" src="/public/img/buhu.svg" alt="Buhurage logo"></div>
-      <div class="card"><img class="sponsor_logo_smaller" src="/public/img/gunst.svg" alt="Gunst logo"></div>
-      <div class="card"><img class="sponsor_logo_bigger" src="/public/img/synagi.svg" alt="Synagi logo"></div>
+      <div class="card">
+        <img class="sponsor_logo" src="/public/img/tuborg.svg" alt="Tuborg logo" />
+      </div>
+      <div class="card">
+        <img class="sponsor_logo" src="/public/img/ionos.svg" alt="Ionos Management logo" />
+      </div>
+      <div class="card">
+        <img class="sponsor_logo_bigger" src="/public/img/buhu.svg" alt="Buhurage logo" />
+      </div>
+      <div class="card">
+        <img class="sponsor_logo_smaller" src="/public/img/gunst.svg" alt="Gunst logo" />
+      </div>
+      <div class="card">
+        <img class="sponsor_logo_bigger" src="/public/img/synagi.svg" alt="Synagi logo" />
+      </div>
     </div>
   </div>
 </PageLayout>
@@ -131,12 +185,12 @@ const { button_link } = Astro.props;
     justify-content: space-between;
   }
 
-  .spotify_button a{
+  .spotify_button a {
     padding-inline: 20px;
   }
 
   .playlist_buttons {
-    background: radial-gradient(ellipse at top,#2B8CFF, #7CB7FF, #B8D8FF, #FFFFFF);
+    background: radial-gradient(ellipse at top, #2b8cff, #7cb7ff, #b8d8ff, #ffffff);
     padding-block: 5px;
     padding-inline: 20px;
     border: none;
@@ -166,10 +220,10 @@ const { button_link } = Astro.props;
   }
 
   .star {
-   width: 40px;
+    width: 40px;
   }
 
- .tilmeld_tekst p {
+  .tilmeld_tekst p {
     text-align: center;
     font-size: 1.3rem;
     font-weight: 600;
@@ -179,20 +233,21 @@ const { button_link } = Astro.props;
     margin-top: 8%;
   }
 
-.banner {
-  margin-top: 12%;
-  margin-bottom: 8%;
-}
+  .banner {
+    margin-top: 12%;
+    margin-bottom: 8%;
+  }
 
-.sponsorer {
-  margin-left: 2rem;
-  margin-top: 18%;
-  margin-bottom: 8%;
-}
+  .sponsorer {
+    margin-left: 2rem;
+    margin-top: 18%;
+    margin-bottom: 8%;
+  }
 
-/* Hjemmeside brugt til at lave karrusellen 
-https://blog.logto.io/css-only-infinite-scroll */
- .carousel, .carousel-2 {
+  /* Hjemmeside brugt til at lave karrusellen
+  https://blog.logto.io/css-only-infinite-scroll */
+  .carousel,
+  .carousel-2 {
     margin: 0 auto;
     padding-bottom: 30px;
     overflow: hidden;
@@ -211,7 +266,8 @@ https://blog.logto.io/css-only-infinite-scroll */
     height: 4rem;
   }
 
-  .carousel, .carousel-2 {
+  .carousel,
+  .carousel-2 {
     /* ... */
     > * {
       flex: 0 0 100%;
@@ -219,7 +275,8 @@ https://blog.logto.io/css-only-infinite-scroll */
   }
 
   /* Group the cards for better structure. */
-  .group, .group-2 {
+  .group,
+  .group-2 {
     display: flex;
     align-items: center;
     gap: 20px;
@@ -227,7 +284,7 @@ https://blog.logto.io/css-only-infinite-scroll */
     padding-right: 20px;
   }
 
-   .group {
+  .group {
     /* ... */
     will-change: transform; /* We should be nice to the browser - let it know what we're going to animate. */
     animation: scrolling 10s linear infinite;
@@ -240,214 +297,206 @@ https://blog.logto.io/css-only-infinite-scroll */
   }
 
   @keyframes scrolling {
-    
     0% {
       transform: translateX(-100%);
     }
     100% {
       transform: translateX(0);
     }
-    
   }
 
   @keyframes scrolling-reverse {
-    
     0% {
       transform: translateX(0);
     }
     100% {
       transform: translateX(-100%);
     }
-    
   }
 
+  @media screen and (min-width: 768px) {
+    .all_spacer {
+      margin-inline: 8rem;
+    }
 
- @media screen and (min-width: 768px) {
-.all_spacer {
-  margin-inline: 8rem;
-}
+    .grid_1_1 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
 
-  .grid_1_1 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-  }
+    .blob_logo {
+      width: 60%;
+      margin-bottom: 1.5rem;
+    }
 
-   .blob_logo {
-    width: 60%;
-    margin-bottom: 1.5rem;
-  }
+    .index-start_tekst {
+      margin-inline: auto;
+    }
 
-  .index-start_tekst {
-    margin-inline: auto;
-  }
+    .index-start_tekst p {
+      width: 48ch;
+    }
 
-  .index-start_tekst p {
-    width: 48ch;
-  }
+    .index_video {
+      display: grid;
+      margin-inline: auto;
+      width: 65%;
+    }
 
-  .index_video {
-    display: grid;
-    margin-inline: auto;
-    width: 65%;
-  }
+    .playlist_cover {
+      display: flex;
+      justify-self: center;
+      margin-top: -48%;
+      margin-bottom: 5%;
+      width: 27%;
+    }
 
-   .playlist_cover {
-    display: flex;
-    justify-self: center;
-    margin-top: -48%;
-    margin-bottom: 5%;
-    width: 27%;
-  }
+    .playlist_buttons_container {
+      display: flex;
+      justify-content: center;
+      gap: 4.5rem;
+    }
 
-  .playlist_buttons_container {
-    display: flex;
-    justify-content: center;
-    gap: 4.5rem;
-  }
+    .spotify_button a {
+      padding-inline: 40px;
+    }
 
-  .spotify_button a{
-    padding-inline: 40px;
-  }
+    .playlist_buttons {
+      background: radial-gradient(ellipse at top, #2b8cff, #7cb7ff, #b8d8ff, #ffffff);
+      padding-block: 5px;
+      padding-inline: 20px;
+      border: none;
+      border-radius: 20px 50px 50px 80px;
+      font-family: var(--black);
+      font-weight: 1000;
+      -webkit-text-stroke: 1px rgb(0, 0, 0);
+      font-size: 2rem;
+      margin-top: -15px;
+    }
 
-  .playlist_buttons {
-    background: radial-gradient(ellipse at top,#2B8CFF, #7CB7FF, #B8D8FF, #FFFFFF);
-    padding-block: 5px;
-    padding-inline: 20px;
-    border: none;
-    border-radius: 20px 50px 50px 80px;
-    font-family: var(--black);
-    font-weight: 1000;
-    -webkit-text-stroke: 1px rgb(0, 0, 0);
-    font-size: 2rem;
-    margin-top: -15px;
-  }
+    .artist_header {
+      margin-top: 5%;
+    }
 
-  .artist_header {
-    margin-top: 5%;
-  }
+    h2 {
+      color: white;
+      font-family: var(--black);
+      font-size: 6rem;
+      font-weight: 1000;
+    }
 
-  h2 {
-  color: white;
-  font-family: var(--black);
-  font-size: 6rem;
-  font-weight: 1000;
-}
+    .star {
+      width: 80px;
+    }
 
-.star {
-   width: 80px;
-  }
+    .grid_1-1-1 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+    }
 
-  .grid_1-1-1 {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-  }
+    .tilmeld_tekst p {
+      text-align: center;
+      font-size: 2.5rem;
+      line-height: 3rem;
+      font-weight: 600;
+    }
 
-  .tilmeld_tekst p {
-    text-align: center;
-    font-size: 2.5rem;
-    line-height: 3rem;
-    font-weight: 600;
-  }
+    .tilmeld_tekst {
+      margin-top: 5%;
+      margin-bottom: -1%;
+    }
 
-  .tilmeld_tekst {
-    margin-top: 5%;
-    margin-bottom: -1%;
-  }
+    .banner {
+      margin-top: 12%;
+      margin-bottom: 0;
+      width: 100%;
+      height: 40rem;
+    }
 
-  .banner {
-  margin-top: 12%;
-  margin-bottom: 0;
-  width: 100%;
-  height: 40rem;
-}
+    .button_control {
+      margin-top: 3%;
+    }
 
-.button_control {
-    margin-top: 3%;
-  }
+    .sponsorer {
+      margin-left: 8rem;
+      margin-top: 10%;
+      margin-bottom: 4%;
+      font-size: 3rem;
+    }
+    /* Hjemmeside brugt til at lave karrusellen
+  https://blog.logto.io/css-only-infinite-scroll */
+    .carousel,
+    .carousel-2 {
+      margin: 0 auto;
+      padding: 30px 0;
+      overflow: hidden;
+      display: flex;
+    }
 
-  .sponsorer {
-  margin-left: 8rem;
-  margin-top: 10%;
-  margin-bottom: 4%;
-  font-size: 3rem;
-}
-/* Hjemmeside brugt til at lave karrusellen 
-https://blog.logto.io/css-only-infinite-scroll */
- .carousel, .carousel-2 {
-    margin: 0 auto;
-    padding: 30px 0;
-    overflow: hidden;
-    display: flex;
-  }
+    .carousel-2 {
+      margin-bottom: 4%;
+    }
 
-    .carousel-2  {
-    margin-bottom: 4%;
-  }
+    .sponsor_logo {
+      height: 6rem;
+    }
 
-  .sponsor_logo {
-    height: 6rem;
-  }
+    .sponsor_logo_smaller {
+      height: 3rem;
+    }
 
-  .sponsor_logo_smaller {
-    height: 3rem;
-  }
+    .sponsor_logo_bigger {
+      height: 8rem;
+    }
 
-  .sponsor_logo_bigger {
-    height: 8rem;
-  }
+    .carousel,
+    .carousel-2 {
+      /* ... */
+      > * {
+        flex: 0 0 100%;
+      }
+    }
 
-  .carousel, .carousel-2 {
-    /* ... */
-    > * {
-      flex: 0 0 100%;
+    /* Group the cards for better structure. */
+    .group,
+    .group-2 {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 20px;
+      /* Add padding to the right to create a gap between the last and first card. */
+      padding-right: 20px;
+    }
+
+    .group {
+      /* ... */
+      will-change: transform; /* We should be nice to the browser - let it know what we're going to animate. */
+      animation: scrolling 20s linear infinite;
+    }
+
+    .group-2 {
+      /* ... */
+      will-change: transform; /* We should be nice to the browser - let it know what we're going to animate. */
+      animation: scrolling-reverse 20s linear infinite;
+    }
+
+    @keyframes scrolling {
+      0% {
+        transform: translateX(-100%);
+      }
+      100% {
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes scrolling-reverse {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-100%);
+      }
     }
   }
-
-  /* Group the cards for better structure. */
-  .group, .group-2 {
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    gap: 20px;
-    /* Add padding to the right to create a gap between the last and first card. */
-    padding-right: 20px;
-  }
-
-   .group {
-    /* ... */
-    will-change: transform; /* We should be nice to the browser - let it know what we're going to animate. */
-    animation: scrolling 20s linear infinite;
-  }
-
-  .group-2 {
-    /* ... */
-    will-change: transform; /* We should be nice to the browser - let it know what we're going to animate. */
-    animation: scrolling-reverse 20s linear infinite;
-  }
-
-  @keyframes scrolling {
-    
-    0% {
-      transform: translateX(-100%);
-    }
-    100% {
-      transform: translateX(0);
-    }
-    
-  }
-
-  @keyframes scrolling-reverse {
-    
-    0% {
-      transform: translateX(0);
-    }
-    100% {
-      transform: translateX(-100%);
-    }
-    
-  }
-
- }
-
 </style>

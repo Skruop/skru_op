@@ -1,23 +1,26 @@
 ---
-const {artist_image, image_alt, artist_navn, artist_tekst} = Astro.props;
+const { artist_image, image_alt, artist_navn, artist_tekst } = Astro.props;
+const { data } = Astro.props;
 ---
 
-<article>
+<a href=`/artists/${data.slug}`>
+  <article>
     <div class="artist_content">
-    <img class="artist_image" src={artist_image} alt={image_alt}>
-    <div class="artist_text">
-    <div>
-      <h3>{artist_navn}</h3>
+      <img class="artist_image" src={data.image} alt={data.slug} />
+      <div class="artist_text">
+        <div>
+          <h3>{data.name}</h3>
+        </div>
+        <div>
+          <p>{data.shorttext}</p>
+        </div>
+      </div>
     </div>
-    <div>
-      <p>{artist_tekst}</p>
-    </div>
-    </div>
-  </div>
-</article>
+  </article>
+</a>
 
 <style>
-     .artist_content {
+  .artist_content {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -27,29 +30,32 @@ const {artist_image, image_alt, artist_navn, artist_tekst} = Astro.props;
     margin: auto;
     margin-block: 8% 7%;
     width: 85%;
-    /* Her er hjemmesiden brugt til borderen om billedet 
-    https://codyhouse.co/nuggets/css-gradient-borders */
-    background: linear-gradient(white, white) padding-box,
-              linear-gradient(to bottom, #FFFEE9, #FFFDB9, #6ED8A3) border-box;
+    /* Her er hjemmesiden brugt til borderen om billedet
+     https://codyhouse.co/nuggets/css-gradient-borders */
+    background:
+      linear-gradient(white, white) padding-box,
+      linear-gradient(to bottom, #fffee9, #fffdb9, #6ed8a3) border-box;
     border-radius: 40px 100px;
     border: 8px solid transparent;
   }
 
   .artist_text {
-   margin: 0px 28.5312px;
-   margin-bottom: 15%;
+    margin: 0px 28.5312px;
+    margin-bottom: 15%;
+  }
+  a {
+    text-decoration: none;
   }
 
   @media screen and (min-width: 768px) {
-      .artist_image {
-    width: 70%;
-    border: 6px solid transparent;
-  }
+    .artist_image {
+      width: 70%;
+      border: 6px solid transparent;
+    }
 
-  .artist_text {
-   margin: 0px 71.8021px;
-   margin-bottom: 10%;
+    .artist_text {
+      margin: 0px 71.8021px;
+      margin-bottom: 10%;
+    }
   }
-  }
-
 </style>
