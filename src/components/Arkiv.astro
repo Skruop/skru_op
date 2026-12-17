@@ -22,9 +22,9 @@ const { data } = Astro.props;
 <style>
   .event-card {
     display: grid;
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr;
-    justify-items: center;
+    justify-content: center;
+    align-items: end;
+    margin-bottom: 4rem;
   }
   .img {
     background:
@@ -43,7 +43,6 @@ const { data } = Astro.props;
   }
 
   .dato {
-    margin-top: 14.5rem;
     height: 7rem;
     width: 100%;
     padding-block: 15px;
