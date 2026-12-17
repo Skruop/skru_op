@@ -58,7 +58,40 @@ const { button_link } = Astro.props;
   </div>
   </div>
   <h3 class="sponsorer">Sponsorer</h3>
-  <img class="sponsorer_karrusel" src="/public/images/sponsor-bar.png" alt="Bevægende sponsor karrusel">
+  <!-- Øverste sponsor karrusel mod højre -->
+  <div class="carousel">
+    <div class="group">
+      <div class="card"><img class="sponsor_logo" src="/public/img/tuborg.svg" alt="Tuborg logo"></div>
+      <div class="card"><img class="sponsor_logo" src="/public/img/ionos.svg" alt="Ionos Management logo"></div>
+      <div class="card"><img class="sponsor_logo_bigger" src="/public/img/buhu.svg" alt="Buhurage logo"></div>
+      <div class="card"><img class="sponsor_logo_smaller" src="/public/img/gunst.svg" alt="Gunst logo"></div>
+      <div class="card"><img class="sponsor_logo_bigger" src="/public/img/synagi.svg" alt="Synagi logo"></div>
+    </div>
+    <div aria-hidden="true" class="group">
+      <div class="card"><img class="sponsor_logo" src="/public/img/tuborg.svg" alt="Tuborg logo"></div>
+      <div class="card"><img class="sponsor_logo" src="/public/img/ionos.svg" alt="Ionos Management logo"></div>
+      <div class="card"><img class="sponsor_logo_bigger" src="/public/img/buhu.svg" alt="Buhurage logo"></div>
+      <div class="card"><img class="sponsor_logo_smaller" src="/public/img/gunst.svg" alt="Gunst logo"></div>
+      <div class="card"><img class="sponsor_logo_bigger" src="/public/img/synagi.svg" alt="Synagi logo"></div>
+    </div>
+  </div>
+  <!-- Nederste sponsor karrusel mod venstre -->
+  <div class="carousel-2">
+    <div class="group-2">
+      <div class="card"><img class="sponsor_logo" src="/public/img/tuborg.svg" alt="Tuborg logo"></div>
+      <div class="card"><img class="sponsor_logo" src="/public/img/ionos.svg" alt="Ionos Management logo"></div>
+      <div class="card"><img class="sponsor_logo_bigger" src="/public/img/buhu.svg" alt="Buhurage logo"></div>
+      <div class="card"><img class="sponsor_logo_smaller" src="/public/img/gunst.svg" alt="Gunst logo"></div>
+      <div class="card"><img class="sponsor_logo_bigger" src="/public/img/synagi.svg" alt="Synagi logo"></div>
+    </div>
+    <div aria-hidden="true" class="group-2">
+      <div class="card"><img class="sponsor_logo" src="/public/img/tuborg.svg" alt="Tuborg logo"></div>
+      <div class="card"><img class="sponsor_logo" src="/public/img/ionos.svg" alt="Ionos Management logo"></div>
+      <div class="card"><img class="sponsor_logo_bigger" src="/public/img/buhu.svg" alt="Buhurage logo"></div>
+      <div class="card"><img class="sponsor_logo_smaller" src="/public/img/gunst.svg" alt="Gunst logo"></div>
+      <div class="card"><img class="sponsor_logo_bigger" src="/public/img/synagi.svg" alt="Synagi logo"></div>
+    </div>
+  </div>
 </PageLayout>
 
 <style>
@@ -154,12 +187,80 @@ const { button_link } = Astro.props;
 .sponsorer {
   margin-left: 2rem;
   margin-top: 18%;
-  margin-bottom: 13%;
+  margin-bottom: 8%;
 }
 
-.sponsorer_karrusel {
-  margin-bottom: 12%;
-}
+/* Hjemmeside brugt til at lave karrusellen 
+https://blog.logto.io/css-only-infinite-scroll */
+ .carousel, .carousel-2 {
+    margin: 0 auto;
+    padding-bottom: 30px;
+    overflow: hidden;
+    display: flex;
+  }
+
+  .sponsor_logo {
+    height: 3rem;
+  }
+
+  .sponsor_logo_smaller {
+    height: 2rem;
+  }
+
+  .sponsor_logo_bigger {
+    height: 4rem;
+  }
+
+  .carousel, .carousel-2 {
+    /* ... */
+    > * {
+      flex: 0 0 100%;
+    }
+  }
+
+  /* Group the cards for better structure. */
+  .group, .group-2 {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    /* Add padding to the right to create a gap between the last and first card. */
+    padding-right: 20px;
+  }
+
+   .group {
+    /* ... */
+    will-change: transform; /* We should be nice to the browser - let it know what we're going to animate. */
+    animation: scrolling 10s linear infinite;
+  }
+
+  .group-2 {
+    /* ... */
+    will-change: transform; /* We should be nice to the browser - let it know what we're going to animate. */
+    animation: scrolling-reverse 10s linear infinite;
+  }
+
+  @keyframes scrolling {
+    
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(0);
+    }
+    
+  }
+
+  @keyframes scrolling-reverse {
+    
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+    
+  }
+
 
  @media screen and (min-width: 768px) {
 .all_spacer {
@@ -173,7 +274,7 @@ const { button_link } = Astro.props;
   }
 
    .blob_logo {
-    width: 60%;¨
+    width: 60%;
     margin-right: 0;
     margin-bottom: 1.5rem;
   }
@@ -241,6 +342,111 @@ const { button_link } = Astro.props;
   .grid_1-1-1 {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .tilmeld_tekst p {
+    text-align: center;
+    font-size: 2.5rem;
+    line-height: 3rem;
+    font-weight: 600;
+  }
+
+  .tilmeld_tekst {
+    margin-top: 5%;
+    margin-bottom: -1%;
+  }
+
+  .banner {
+  margin-top: 12%;
+  margin-bottom: 0;
+  width: 100%;
+  height: 40rem;
+}
+
+.button_control {
+    margin-top: 3%;
+  }
+
+  .sponsorer {
+  margin-left: 8rem;
+  margin-top: 10%;
+  margin-bottom: 4%;
+  font-size: 3rem;
+}
+/* Hjemmeside brugt til at lave karrusellen 
+https://blog.logto.io/css-only-infinite-scroll */
+ .carousel, .carousel-2 {
+    margin: 0 auto;
+    padding: 30px 0;
+    overflow: hidden;
+    display: flex;
+  }
+
+    .carousel-2  {
+    margin-bottom: 4%;
+  }
+
+  .sponsor_logo {
+    height: 6rem;
+  }
+
+  .sponsor_logo_smaller {
+    height: 3rem;
+  }
+
+  .sponsor_logo_bigger {
+    height: 8rem;
+  }
+
+  .carousel, .carousel-2 {
+    /* ... */
+    > * {
+      flex: 0 0 100%;
+    }
+  }
+
+  /* Group the cards for better structure. */
+  .group, .group-2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 20px;
+    /* Add padding to the right to create a gap between the last and first card. */
+    padding-right: 20px;
+  }
+
+   .group {
+    /* ... */
+    will-change: transform; /* We should be nice to the browser - let it know what we're going to animate. */
+    animation: scrolling 20s linear infinite;
+  }
+
+  .group-2 {
+    /* ... */
+    will-change: transform; /* We should be nice to the browser - let it know what we're going to animate. */
+    animation: scrolling-reverse 20s linear infinite;
+  }
+
+  @keyframes scrolling {
+    
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(0);
+    }
+    
+  }
+
+  @keyframes scrolling-reverse {
+    
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+    
   }
 
  }
