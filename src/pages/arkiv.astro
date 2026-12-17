@@ -35,25 +35,67 @@ console.log("events", events);
       </div>
     </div>
   </div>
+  <img class="sjerne" src="/public/images/star.svg" alt="Hvid stjerne illustration">
   <div>
     <img class="jellybean" src="public/images/jellybean_blobsvg.svg" alt="jellybean blob" />
     <img class="blue_blob" src="public/images/blue_blob.svg" alt="blue blob" />
   </div>
+  <h3 class="sponsorer">Tidligere sponsorer</h3>
+  <!-- Øverste sponsor karrusel mod højre -->
+  <div class="carousel">
+    <div class="group">
+      <div class="card"><img class="sponsor_logo" src="/public/img/tuborg.svg" alt="Tuborg logo"></div>
+      <div class="card"><img class="sponsor_logo" src="/public/img/ionos.svg" alt="Ionos Management logo"></div>
+      <div class="card"><img class="sponsor_logo_bigger" src="/public/img/buhu.svg" alt="Buhurage logo"></div>
+      <div class="card"><img class="sponsor_logo_smaller" src="/public/img/gunst.svg" alt="Gunst logo"></div>
+      <div class="card"><img class="sponsor_logo_bigger" src="/public/img/synagi.svg" alt="Synagi logo"></div>
+    </div>
+    <div aria-hidden="true" class="group">
+      <div class="card"><img class="sponsor_logo" src="/public/img/tuborg.svg" alt="Tuborg logo"></div>
+      <div class="card"><img class="sponsor_logo" src="/public/img/ionos.svg" alt="Ionos Management logo"></div>
+      <div class="card"><img class="sponsor_logo_bigger" src="/public/img/buhu.svg" alt="Buhurage logo"></div>
+      <div class="card"><img class="sponsor_logo_smaller" src="/public/img/gunst.svg" alt="Gunst logo"></div>
+      <div class="card"><img class="sponsor_logo_bigger" src="/public/img/synagi.svg" alt="Synagi logo"></div>
+    </div>
+  </div>
+  <!-- Nederste sponsor karrusel mod venstre -->
+  <div class="carousel-2">
+    <div class="group-2">
+      <div class="card"><img class="sponsor_logo" src="/public/img/tuborg.svg" alt="Tuborg logo"></div>
+      <div class="card"><img class="sponsor_logo" src="/public/img/ionos.svg" alt="Ionos Management logo"></div>
+      <div class="card"><img class="sponsor_logo_bigger" src="/public/img/buhu.svg" alt="Buhurage logo"></div>
+      <div class="card"><img class="sponsor_logo_smaller" src="/public/img/gunst.svg" alt="Gunst logo"></div>
+      <div class="card"><img class="sponsor_logo_bigger" src="/public/img/synagi.svg" alt="Synagi logo"></div>
+    </div>
+    <div aria-hidden="true" class="group-2">
+      <div class="card"><img class="sponsor_logo" src="/public/img/tuborg.svg" alt="Tuborg logo"></div>
+      <div class="card"><img class="sponsor_logo" src="/public/img/ionos.svg" alt="Ionos Management logo"></div>
+      <div class="card"><img class="sponsor_logo_bigger" src="/public/img/buhu.svg" alt="Buhurage logo"></div>
+      <div class="card"><img class="sponsor_logo_smaller" src="/public/img/gunst.svg" alt="Gunst logo"></div>
+      <div class="card"><img class="sponsor_logo_bigger" src="/public/img/synagi.svg" alt="Synagi logo"></div>
+    </div>
+  </div>
 </PageLayout>
 
 <style>
+  p {
+    margin-bottom: 3rem;
+  }
+
   .jellybean {
-    width: 100%;
-    right: -70%;
-    bottom: -95%;
+    width: 200%;
+    right: -130%;
+    bottom: -180%;
+    rotate: -90deg;
     position: absolute;
     z-index: 1;
   }
 
   .blue_blob {
     width: 100%;
-    right: 60%;
-    top: 30%;
+    right: 55%;
+    top: 60%;
+    rotate: 60deg;
     position: absolute;
     z-index: 1;
   }
@@ -63,32 +105,213 @@ console.log("events", events);
     z-index: 2;
   }
 
+   body {
+    padding-top: 10rem;
+    /* overflow-x: hidden; */
+  }
+
+  .sjerne {
+    width: 15%;
+    display: grid;
+    margin-inline: auto;
+  }
+
+  .sponsorer {
+  margin-left: 1.5rem;
+  margin-top: 15%;
+  margin-bottom: 8%;
+  font-size: 1.5rem;
+}
+
+  /* Hjemmeside brugt til at lave karrusellen 
+https://blog.logto.io/css-only-infinite-scroll */
+ .carousel, .carousel-2 {
+    margin: 0 auto;
+    padding-bottom: 30px;
+    overflow: hidden;
+    display: flex;
+  }
+
+  .sponsor_logo {
+    height: 3rem;
+  }
+
+  .sponsor_logo_smaller {
+    height: 2rem;
+  }
+
+  .sponsor_logo_bigger {
+    height: 4rem;
+  }
+
+  .carousel, .carousel-2 {
+    /* ... */
+    > * {
+      flex: 0 0 100%;
+    }
+  }
+
+  /* Group the cards for better structure. */
+  .group, .group-2 {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    /* Add padding to the right to create a gap between the last and first card. */
+    padding-right: 20px;
+  }
+
+   .group {
+    /* ... */
+    will-change: transform; /* We should be nice to the browser - let it know what we're going to animate. */
+    animation: scrolling 10s linear infinite;
+  }
+
+  .group-2 {
+    /* ... */
+    will-change: transform; /* We should be nice to the browser - let it know what we're going to animate. */
+    animation: scrolling-reverse 10s linear infinite;
+  }
+
+  @keyframes scrolling {
+    
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(0);
+    }
+    
+  }
+
+  @keyframes scrolling-reverse {
+    
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+    
+  }
+
   @media screen and (min-width: 768px) {
+
+    
     .card-elements {
-      display: flex;
-      /* grid-template-columns: 1fr 1fr 1fr 1fr; */
-      gap: 2rem;
-      margin-bottom: 10rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      margin-bottom: 2rem;
       margin-top: 5rem;
     }
+
+    
     .jellybean {
-      width: 90%;
-      right: -70%;
-      bottom: -20%;
+      width: 100%;
+      right: -68%;
+      bottom: -10%;
+      rotate: -95deg;
     }
     .blue_blob {
-      width: 90%;
-      right: 75%;
-      top: -20%;
+      width: 35%;
+      right: 85%;
+      top: 60%;
+      rotate: 45deg;
+    }
+
+    .all_spacer {
+    position: relative;
+    z-index: 2;
+    margin-inline: 8rem;
+  }
+
+  .sjerne {
+    width: 5%;
+    display: grid;
+    margin-inline: auto;
+  }
+
+    .sponsorer {
+  margin-left: 8rem;
+  margin-top: 7%;
+  margin-bottom: 4%;
+  font-size: 3rem;
+  z-index: 2;
+  position: relative;
+}
+/* Hjemmeside brugt til at lave karrusellen 
+https://blog.logto.io/css-only-infinite-scroll */
+ .carousel, .carousel-2 {
+    margin: 0 auto;
+    padding: 30px 0;
+    overflow: hidden;
+    display: flex;
+  }
+
+    .carousel-2  {
+    margin-bottom: 4%;
+  }
+
+  .sponsor_logo {
+    height: 6rem;
+  }
+
+  .sponsor_logo_smaller {
+    height: 3rem;
+  }
+
+  .sponsor_logo_bigger {
+    height: 8rem;
+  }
+
+  .carousel, .carousel-2 {
+    /* ... */
+    > * {
+      flex: 0 0 100%;
     }
   }
 
-  body {
-    padding-top: 10rem;
-    overflow-x: hidden;
+  /* Group the cards for better structure. */
+  .group, .group-2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 20px;
+    /* Add padding to the right to create a gap between the last and first card. */
+    padding-right: 20px;
   }
 
-  .event-card {
-    justify-items: center;
+   .group {
+    /* ... */
+    will-change: transform; /* We should be nice to the browser - let it know what we're going to animate. */
+    animation: scrolling 20s linear infinite;
+  }
+
+  .group-2 {
+    /* ... */
+    will-change: transform; /* We should be nice to the browser - let it know what we're going to animate. */
+    animation: scrolling-reverse 20s linear infinite;
+  }
+
+  @keyframes scrolling {
+    
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(0);
+    }
+    
+  }
+
+  @keyframes scrolling-reverse {
+    
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+    
+  }
   }
 </style>
