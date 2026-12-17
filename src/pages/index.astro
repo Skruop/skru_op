@@ -76,7 +76,7 @@ const { button_link } = Astro.props;
     </div>
   </div>
   <!-- Nederste sponsor karrusel mod venstre -->
-  <div class="carousel">
+  <div class="carousel-2">
     <div class="group-2">
       <div class="card"><img class="sponsor_logo" src="/public/img/tuborg.svg" alt="Tuborg logo"></div>
       <div class="card"><img class="sponsor_logo" src="/public/img/ionos.svg" alt="Ionos Management logo"></div>
@@ -192,7 +192,7 @@ const { button_link } = Astro.props;
 
 /* Hjemmeside brugt til at lave karrusellen 
 https://blog.logto.io/css-only-infinite-scroll */
- .carousel {
+ .carousel, .carousel-2 {
     margin: 0 auto;
     padding-bottom: 30px;
     overflow: hidden;
@@ -201,7 +201,6 @@ https://blog.logto.io/css-only-infinite-scroll */
 
   .sponsor_logo {
     height: 3rem;
-    width: 100%;
   }
 
   .sponsor_logo_smaller {
@@ -212,7 +211,7 @@ https://blog.logto.io/css-only-infinite-scroll */
     height: 4rem;
   }
 
-  .carousel {
+  .carousel, .carousel-2 {
     /* ... */
     > * {
       flex: 0 0 100%;
@@ -368,6 +367,87 @@ https://blog.logto.io/css-only-infinite-scroll */
     margin-top: 3%;
   }
 
+  .sponsorer {
+  margin-left: 8rem;
+  margin-top: 10%;
+  margin-bottom: 4%;
+  font-size: 3rem;
+}
+/* Hjemmeside brugt til at lave karrusellen 
+https://blog.logto.io/css-only-infinite-scroll */
+ .carousel, .carousel-2 {
+    margin: 0 auto;
+    padding: 30px 0;
+    overflow: hidden;
+    display: flex;
+  }
+
+    .carousel-2  {
+    margin-bottom: 4%;
+  }
+
+  .sponsor_logo {
+    height: 6rem;
+  }
+
+  .sponsor_logo_smaller {
+    height: 3rem;
+  }
+
+  .sponsor_logo_bigger {
+    height: 8rem;
+  }
+
+  .carousel, .carousel-2 {
+    /* ... */
+    > * {
+      flex: 0 0 100%;
+    }
+  }
+
+  /* Group the cards for better structure. */
+  .group, .group-2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 20px;
+    /* Add padding to the right to create a gap between the last and first card. */
+    padding-right: 20px;
+  }
+
+   .group {
+    /* ... */
+    will-change: transform; /* We should be nice to the browser - let it know what we're going to animate. */
+    animation: scrolling 20s linear infinite;
+  }
+
+  .group-2 {
+    /* ... */
+    will-change: transform; /* We should be nice to the browser - let it know what we're going to animate. */
+    animation: scrolling-reverse 20s linear infinite;
+  }
+
+  @keyframes scrolling {
+    
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(0);
+    }
+    
+  }
+
+  @keyframes scrolling-reverse {
+    
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+    
+  }
 
  }
 
