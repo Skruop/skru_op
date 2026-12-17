@@ -7,12 +7,12 @@ const { data } = Astro.props;
   <article>
     <div class="col4">
       <div class="event-card">
-        <div class="img">
-          <img src={data.posterimage} alt="Skru op event poster" />
+        <div class="imgbox">
+          <img class="img" src={data.posterimage} alt="Skru op event poster" />
         </div>
         <div class="dato">
           <p>{data.date}</p>
-          <!-- <p>{arkiv_year}</p> -->
+          <p>{data.year}</p>
         </div>
       </div>
     </div>
@@ -27,10 +27,6 @@ const { data } = Astro.props;
     justify-items: center;
   }
   .img {
-    grid-row: 1;
-    grid-column: 1;
-    width: 20rem;
-    height: 25rem;
     background:
       linear-gradient(white, white) padding-box,
       linear-gradient(to bottom, #fffee9, #fffdb9, #6ed8a3) border-box;
@@ -38,13 +34,18 @@ const { data } = Astro.props;
     border: 8px solid transparent;
   }
 
+  .imgbox {
+    grid-row: 1;
+    grid-column: 1;
+  }
   .img img {
     border-radius: 20px 60px;
   }
 
   .dato {
-    margin-top: 19rem;
-    width: 20rem;
+    margin-top: 14.5rem;
+    height: 7rem;
+    width: 100%;
     padding-block: 15px;
     grid-row: 1;
     grid-column: 1;
@@ -59,5 +60,9 @@ const { data } = Astro.props;
     font-size: 2rem;
     line-height: 2.5rem;
     font-weight: 1000;
+  }
+
+  a {
+    text-decoration: none;
   }
 </style>
