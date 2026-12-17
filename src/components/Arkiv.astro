@@ -1,60 +1,63 @@
 ---
-const {arkiv_image, arkiv_dato, arkiv_year} = Astro.props;
+const { arkiv_image, arkiv_dato, arkiv_year } = Astro.props;
+const { data } = Astro.props;
 ---
 
-<article>
+<a href=`/eventarkiv/${data.slug}`>
+  <article>
     <div class="col4">
-<div class="event-card">
-    <div class="img">
-        <img src={arkiv_image} alt="Skru op event poster">
+      <div class="event-card">
+        <div class="img">
+          <img src={data.posterimage} alt="Skru op event poster" />
+        </div>
+        <div class="dato">
+          <p>{data.date}</p>
+          <!-- <p>{arkiv_year}</p> -->
+        </div>
+      </div>
     </div>
-    <div class="dato">
-    <p>{arkiv_dato}</p>
-    <p>{arkiv_year}</p>
-</div>
-</div>
-   
-</div>
-</article>
+  </article>
+</a>
 
 <style>
-    .event-card{
+  .event-card {
     display: grid;
     grid-template-columns: 1fr;
     grid-template-rows: 1fr;
     justify-items: center;
-}
-.img {
-    grid-row:1;
+  }
+  .img {
+    grid-row: 1;
     grid-column: 1;
     width: 20rem;
     height: 25rem;
-    background: linear-gradient(white, white) padding-box,
-              linear-gradient(to bottom, #FFFEE9, #FFFDB9, #6ED8A3) border-box;
+    background:
+      linear-gradient(white, white) padding-box,
+      linear-gradient(to bottom, #fffee9, #fffdb9, #6ed8a3) border-box;
     border-radius: 25px 65px;
     border: 8px solid transparent;
-}
+  }
 
-.img img {
-border-radius: 20px 60px;
-}
+  .img img {
+    border-radius: 20px 60px;
+  }
 
-.dato {
-margin-top: 19rem ;
-width: 20rem;
-padding-block: 15px;
-grid-row:1;
-grid-column: 1;
-background: #FFFEE9;
-background: linear-gradient( rgba(255, 254, 233, 1) 0%, rgba(255, 253, 185, 1) 50%, rgba(110, 216, 163, 1) 100%);
-border-radius: 20px 60px;
-}
+  .dato {
+    margin-top: 19rem;
+    width: 20rem;
+    padding-block: 15px;
+    grid-row: 1;
+    grid-column: 1;
+    background: #fffee9;
+    background: linear-gradient(rgba(255, 254, 233, 1) 0%, rgba(255, 253, 185, 1) 50%, rgba(110, 216, 163, 1) 100%);
+    border-radius: 20px 60px;
+  }
 
-.dato p {
-  color: black;
-  text-align: center;
-  font-size: 2rem;
-  line-height: 2.5rem;
-  font-weight: 1000;
-}
+  .dato p {
+    color: black;
+    text-align: center;
+    font-size: 2rem;
+    line-height: 2.5rem;
+    font-weight: 1000;
+  }
 </style>
