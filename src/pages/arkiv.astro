@@ -20,12 +20,33 @@ const { button_link } = Astro.props;
     </div>
   </div>
   <div>
-    <img src="public/images/jellybean_blob.avif" alt="jellybean blob">
-    <img src="public/images/blue_blob.avif" alt="blue blob">
+    <img class="jellybean" src="public/images/jellybean_blobsvg.svg" alt="jellybean blob" />
+    <img class="blue_blob" src="public/images/blue_blob.svg" alt="blue blob" />
   </div>
 </PageLayout>
 
 <style>
+  .jellybean {
+    width: 100%;
+    right: -70%;
+    bottom: -95%;
+    position: absolute;
+    z-index: 1;
+  }
+
+  .blue_blob {
+    width: 100%;
+    right: 60%;
+    top: 30%;
+    position: absolute;
+    z-index: 1;
+  }
+
+  .all_spacer {
+    position: relative;
+    z-index: 2;
+  }
+
   @media screen and (min-width: 768px) {
     .card-elements {
       display: grid;
@@ -34,10 +55,21 @@ const { button_link } = Astro.props;
       margin-bottom: 10rem;
       margin-top: 5rem;
     }
+    .jellybean {
+      width: 90%;
+      right: -70%;
+      bottom: -20%;
+    }
+    .blue_blob {
+      width: 90%;
+      right: 75%;
+      top: -20%;
+    }
   }
 
   body {
     padding-top: 10rem;
+    overflow-x: hidden;
   }
 
   .event-card {
