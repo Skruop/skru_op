@@ -4,6 +4,22 @@ import PageLayout from "../layouts/PageLayout.astro";
 import EventCard from "../components/Arkiv.astro";
 
 const { button_link } = Astro.props;
+
+const url = "https://ukwuqcfnupgkottqykxt.supabase.co/rest/v1/";
+const tabel = "event";
+
+const key = "sb_publishable_95D-jCrQZFYaDCktfIqZOA_7b8uzAFo";
+
+const options = {
+  headers: {
+    apikey: key,
+  },
+};
+
+const response = await fetch(url + tabel, options);
+const events = await response.json();
+
+console.log("events", events);
 ---
 
 <PageLayout title="Fetch Example" headline="An Example With Fetch" text="Soon you know">
@@ -12,10 +28,12 @@ const { button_link } = Astro.props;
       <h1>EVENT ARKIV</h1>
       <p>Her kan du se vores tidligere events, line ups og billeder</p>
       <div class="card-elements">
-        <EventCard arkiv_image="/public/images/event_1.avif" arkiv_dato="21. August" arkiv_year="2026" />
-        <EventCard arkiv_image="/public/images/event_2.avif" arkiv_dato="28. November" arkiv_year="2026" />
+        {events.map((event) => {
+          return <EventCard data={event} />;
+        })}
+        <!-- <EventCard arkiv_image="/public/images/event_2.avif" arkiv_dato="28. November" arkiv_year="2026" />
         <EventCard arkiv_image="/public/images/event_3.avif" arkiv_dato="17. December" arkiv_year="2026" />
-        <EventCard arkiv_image="/public/images/event_4.avif" arkiv_dato="16. Januar" arkiv_year="2027" />
+        <EventCard arkiv_image="/public/images/event_4.avif" arkiv_dato="16. Januar" arkiv_year="2027" /> -->
       </div>
     </div>
   </div>
@@ -49,8 +67,8 @@ const { button_link } = Astro.props;
 
   @media screen and (min-width: 768px) {
     .card-elements {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr 1fr;
+      display: flex;
+      /* grid-template-columns: 1fr 1fr 1fr 1fr; */
       gap: 2rem;
       margin-bottom: 10rem;
       margin-top: 5rem;

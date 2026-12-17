@@ -2,10 +2,14 @@
 import PageLayout from "../layouts/PageLayout.astro";
 
 import Button from "../components/Button.astro";
+import Backbtn from "../components/Backbtn.astro";
 ---
 
 <PageLayout title="Fetch Example" headline="An Example With Fetch" text="Soon you know">
   <div class="all_spacer">
+    <div class="back">
+    <Backbtn button_link="#" />
+  </div>
     <!-- <div class="events">   
   
   <div class="eventcard">
@@ -124,6 +128,9 @@ import Button from "../components/Button.astro";
 </PageLayout>
 
 <style>
+    .back {
+    margin-bottom: 2rem;
+  }
   .eventblob_col {
     display: grid;
     grid-template-columns: 3fr 1fr;

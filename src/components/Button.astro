@@ -29,4 +29,12 @@ const { button_tekst, button_link } = Astro.props;
   .tilmeld_button:hover {
     background: radial-gradient(ellipse 45% 95% at 52% 48%, #fefa84 50%, #6ed8a3 100%);
   }
+
+  @media screen and (min-width: 768px) {
+    .tilmeld_button {
+      font-size: 2rem;
+      padding-block: 10px;
+      padding-inline: 60px;
+    }
+  }
 </style>
