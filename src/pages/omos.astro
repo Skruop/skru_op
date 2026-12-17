@@ -1,6 +1,5 @@
 ---
 import PageLayout from "../layouts/PageLayout.astro";
-const { button_link } = Astro.props;
 ---
 
 <PageLayout title="Fetch Example" headline="An Example With Fetch" text="Soon you know">
@@ -10,7 +9,7 @@ const { button_link } = Astro.props;
         <h1>SKRU OP: er en uafhængig, frivilligdrevet musik- og kulturplatform</h1>
       </div>
       <div>
-        <img src="public/images/om-os-billed-1.webp" alt="stemnings billed af event" />
+        <img class="heroimg" src="public/images/om-os-billed-1.webp" alt="stemnings billed af event" />
       </div>
     </div>
     <div class="columngrid">
@@ -58,12 +57,97 @@ const { button_link } = Astro.props;
       <img class="karrusel" src="public/images/sponsor-bar.avif" alt="sponsor karrusel" />
     </div>
   </div>
+  <h3 class="sponsorer">Sponsorer</h3>
+  <!-- Øverste sponsor karrusel mod højre -->
+  <div class="carousel">
+    <div class="group">
+      <div class="card">
+        <img class="sponsor_logo" src="/public/img/tuborg.svg" alt="Tuborg logo" />
+      </div>
+      <div class="card">
+        <img class="sponsor_logo" src="/public/img/ionos.svg" alt="Ionos Management logo" />
+      </div>
+      <div class="card">
+        <img class="sponsor_logo_bigger" src="/public/img/buhu.svg" alt="Buhurage logo" />
+      </div>
+      <div class="card">
+        <img class="sponsor_logo_smaller" src="/public/img/gunst.svg" alt="Gunst logo" />
+      </div>
+      <div class="card">
+        <img class="sponsor_logo_bigger" src="/public/img/synagi.svg" alt="Synagi logo" />
+      </div>
+    </div>
+    <div aria-hidden="true" class="group">
+      <div class="card">
+        <img class="sponsor_logo" src="/public/img/tuborg.svg" alt="Tuborg logo" />
+      </div>
+      <div class="card">
+        <img class="sponsor_logo" src="/public/img/ionos.svg" alt="Ionos Management logo" />
+      </div>
+      <div class="card">
+        <img class="sponsor_logo_bigger" src="/public/img/buhu.svg" alt="Buhurage logo" />
+      </div>
+      <div class="card">
+        <img class="sponsor_logo_smaller" src="/public/img/gunst.svg" alt="Gunst logo" />
+      </div>
+      <div class="card">
+        <img class="sponsor_logo_bigger" src="/public/img/synagi.svg" alt="Synagi logo" />
+      </div>
+    </div>
+  </div>
+  <!-- Nederste sponsor karrusel mod venstre -->
+  <div class="carousel-2">
+    <div class="group-2">
+      <div class="card">
+        <img class="sponsor_logo" src="/public/img/tuborg.svg" alt="Tuborg logo" />
+      </div>
+      <div class="card">
+        <img class="sponsor_logo" src="/public/img/ionos.svg" alt="Ionos Management logo" />
+      </div>
+      <div class="card">
+        <img class="sponsor_logo_bigger" src="/public/img/buhu.svg" alt="Buhurage logo" />
+      </div>
+      <div class="card">
+        <img class="sponsor_logo_smaller" src="/public/img/gunst.svg" alt="Gunst logo" />
+      </div>
+      <div class="card">
+        <img class="sponsor_logo_bigger" src="/public/img/synagi.svg" alt="Synagi logo" />
+      </div>
+    </div>
+    <div aria-hidden="true" class="group-2">
+      <div class="card">
+        <img class="sponsor_logo" src="/public/img/tuborg.svg" alt="Tuborg logo" />
+      </div>
+      <div class="card">
+        <img class="sponsor_logo" src="/public/img/ionos.svg" alt="Ionos Management logo" />
+      </div>
+      <div class="card">
+        <img class="sponsor_logo_bigger" src="/public/img/buhu.svg" alt="Buhurage logo" />
+      </div>
+      <div class="card">
+        <img class="sponsor_logo_smaller" src="/public/img/gunst.svg" alt="Gunst logo" />
+      </div>
+      <div class="card">
+        <img class="sponsor_logo_bigger" src="/public/img/synagi.svg" alt="Synagi logo" />
+      </div>
+    </div>
+  </div>
 </PageLayout>
 
 <style>
   body {
     padding-top: 10rem;
     position: relative;
+  }
+
+  .heroimg {
+    /* Her er hjemmesiden brugt til borderen om billedet
+                 https://codyhouse.co/nuggets/css-gradient-borders */
+    background:
+      linear-gradient(white, white) padding-box,
+      linear-gradient(to bottom, #fffee9, #fffdb9, #6ed8a3) border-box;
+    border-radius: 40px 100px;
+    border: 8px solid transparent;
   }
 
   div {
@@ -98,6 +182,82 @@ const { button_link } = Astro.props;
     z-index: 2;
   }
 
+   .sponsorer {
+  margin-left: 1.5rem;
+  margin-top: 15%;
+  margin-bottom: 8%;
+  font-size: 1.5rem;
+}
+  /* Hjemmeside brugt til at lave karrusellen
+  https://blog.logto.io/css-only-infinite-scroll */
+  .carousel,
+  .carousel-2 {
+    margin: 0 auto;
+    padding-bottom: 30px;
+    overflow: hidden;
+    display: flex;
+  }
+
+  .sponsor_logo {
+    height: 3rem;
+  }
+
+  .sponsor_logo_smaller {
+    height: 2rem;
+  }
+
+  .sponsor_logo_bigger {
+    height: 4rem;
+  }
+
+  .carousel,
+  .carousel-2 {
+    /* ... */
+    > * {
+      flex: 0 0 100%;
+    }
+  }
+
+  /* Group the cards for better structure. */
+  .group,
+  .group-2 {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    /* Add padding to the right to create a gap between the last and first card. */
+    padding-right: 20px;
+  }
+
+  .group {
+    /* ... */
+    will-change: transform; /* We should be nice to the browser - let it know what we're going to animate. */
+    animation: scrolling 10s linear infinite;
+  }
+
+  .group-2 {
+    /* ... */
+    will-change: transform; /* We should be nice to the browser - let it know what we're going to animate. */
+    animation: scrolling-reverse 10s linear infinite;
+  }
+
+  @keyframes scrolling {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes scrolling-reverse {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+
   @media screen and (min-width: 768px) {
     .columngrid {
       display: grid;
@@ -116,5 +276,91 @@ const { button_link } = Astro.props;
       width: 10%;
       margin: auto;
     }
+
+    
+    .sponsorer {
+  margin-left: 8rem;
+  margin-top: 7%;
+  margin-bottom: 4%;
+  font-size: 3rem;
+  z-index: 2;
+  position: relative;
+}
+    /* Hjemmeside brugt til at lave karrusellen 
+https://blog.logto.io/css-only-infinite-scroll */
+ .carousel, .carousel-2 {
+    margin: 0 auto;
+    padding: 30px 0;
+    overflow: hidden;
+    display: flex;
+  }
+
+    .carousel-2  {
+    margin-bottom: 4%;
+  }
+
+  .sponsor_logo {
+    height: 6rem;
+  }
+
+  .sponsor_logo_smaller {
+    height: 3rem;
+  }
+
+  .sponsor_logo_bigger {
+    height: 8rem;
+  }
+
+  .carousel, .carousel-2 {
+    /* ... */
+    > * {
+      flex: 0 0 100%;
+    }
+  }
+
+  /* Group the cards for better structure. */
+  .group, .group-2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 20px;
+    /* Add padding to the right to create a gap between the last and first card. */
+    padding-right: 20px;
+  }
+
+   .group {
+    /* ... */
+    will-change: transform; /* We should be nice to the browser - let it know what we're going to animate. */
+    animation: scrolling 20s linear infinite;
+  }
+
+  .group-2 {
+    /* ... */
+    will-change: transform; /* We should be nice to the browser - let it know what we're going to animate. */
+    animation: scrolling-reverse 20s linear infinite;
+  }
+
+  @keyframes scrolling {
+    
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(0);
+    }
+    
+  }
+
+  @keyframes scrolling-reverse {
+    
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+    
+  }
+  }
   }
 </style>
