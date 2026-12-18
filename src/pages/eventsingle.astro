@@ -6,10 +6,10 @@ const { button_link } = Astro.props;
 ---
 
 <PageLayout title="Fetch Example" headline="An Example With Fetch" text="Soon you know">
-  <div class="all_spacer">
-    <div class="back">
+  <div class="back">
       <Backbtn button_link="/events" />
     </div>
+  <div class="all_spacer">
     <div>
       <h1>SKRU OP: AMAGER</h1>
     </div>
@@ -55,12 +55,84 @@ const { button_link } = Astro.props;
         </div>
       </div>
     </div>
-    <div class="tilmeldcta">
-      <p class="ctatekst">Er det dig vi skal høre næste gang? Meld dig til her</p>
-
-      <Button button_link="/opencall" button_tekst="TILMELD MIG!" />
+   <div class="tilmeld_tekst">
+      <h4>Er det dig vi skal høre næste gang?</h4>
+      <h4>Meld dig til her</h4>
     </div>
-    <div class="events">
+      <div class="button_control">
+        <Button button_link="/opencall" button_tekst="TILMELD MIG!" />
+      </div>
+      <div class="events">
+      <div class="header">
+      <img class="star" src="/public/images/star.svg" alt="Hvid stjerne illustration">
+      <h2 class="eventoverskrift">KOMMENDE EVENTS</h2>
+      <img class="star" src="/public/images/star.svg" alt="Hvid stjerne illustration">
+      </div>
+      <div class="event_col">
+        <div class="eventcard">
+          <a href="/eventsingle">
+            <div class="singleevent_overlap">
+              <div class="eventinfo">
+                <h2 class="eventtitle">SKRU OP: AMAGER</h2>
+                <h3>R&B HIPHOP TRAP</h3>
+                <div class="eventblob_col">
+                  <p class="datoevent">21. August 2026</p>
+                  <img class="arrow" src="/img/arrowblack.svg" alt="arrow" />
+                </div>
+              </div>
+              <img class="blob" src="/img/blueeventblob.svg" alt="event grafik blue blob" />
+            </div>
+          </a>
+        </div>
+        <div class="eventcard">
+          <a href="/eventsingle">
+            <div class="singleevent_overlap">
+              <div class="eventinfo">
+                <h2 class="eventtitle">SKRU OP: ODENSE</h2>
+                <h3>POP HIPHOP</h3>
+                <div class="eventblob_col">
+                  <p class="datoevent">28. November 2026</p>
+                  <img class="arrow" src="/img/arrowblack.svg" alt="arrow" />
+                </div>
+              </div>
+              <img class="blob" src="/img/redeventblob.svg" alt="event grafik blue blob" />
+            </div>
+          </a>
+        </div>
+        <div class="eventcard">
+          <a href="/eventsingle">
+            <div class="singleevent_overlap">
+              <div class="eventinfo">
+                <h2 class="eventtitle">SKRU OP: AMAGER</h2>
+                <h3>HIPHOP TRAP</h3>
+                <div class="eventblob_col">
+                  <p class="datoevent">17. December 2026</p>
+                  <img class="arrow" src="/img/arrowblack.svg" alt="arrow" />
+                </div>
+              </div>
+              <img class="blob" src="/img/blueeventblob.svg" alt="event grafik blue blob" />
+            </div>
+          </a>
+        </div>
+        <div class="eventcard">
+          <a href="/eventsingle">
+            <div class="singleevent_overlap">
+              <div class="eventinfo">
+                <h2 class="eventtitle">SKRU OP: AARHUS</h2>
+                <h3>HIPHOP TRAP</h3>
+                <div class="eventblob_col">
+                  <p class="datoevent">16. Januar 2027</p>
+                  <img class="arrow" src="/img/arrowblack.svg" alt="arrow" />
+                </div>
+              </div>
+              <img class="blob green" src="/img/greeneventblob.svg" alt="event grafik blue blob" />
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+    <!-- <div class="events">
       <h2 class="eventoverskrift">KOMMENDE EVENTS</h2>
       <div class="event_col">
         <div class="eventcard">
@@ -125,12 +197,13 @@ const { button_link } = Astro.props;
         </div>
       </div>
     </div>
-  </div>
+  </div> -->
 </PageLayout>
 
 <style>
   .back {
     margin-bottom: 2rem;
+    margin-left: 2rem;
   }
 
   .eventblob_col {
@@ -141,11 +214,6 @@ const { button_link } = Astro.props;
     width: 4rem;
   }
 
-  h4 {
-    color: black;
-    font-family: var(--black);
-    font-size: 1.5rem;
-  }
   .eventtitle {
     font-size: 2rem;
     font-weight: 1000;
@@ -155,25 +223,32 @@ const { button_link } = Astro.props;
     color: #080808;
   }
   body {
-    padding-top: 10rem;
+    padding-top: 8rem;
   }
   /* .carlimit {
        width: 30ch;
      } */
   .list_col {
     display: grid;
+    align-items: center;
     grid-template-columns: 1fr 8fr;
     gap: 10px;
     margin-top: 1rem;
     margin-bottom: 5rem;
   }
+
   h3 {
     padding-top: 10px;
   }
 
+  h1 {
+    text-align: center;
+  }
+
   .heroimg {
+    margin-inline: auto;
     margin-block: 1rem;
-    width: 80%;
+    width: 85%;
     /* Her er hjemmesiden brugt til borderen om billedet
                  https://codyhouse.co/nuggets/css-gradient-borders */
     background:
@@ -201,18 +276,16 @@ const { button_link } = Astro.props;
     flex: 0 0 20em;
   }
 
-  .tilmeldcta {
-    margin-top: 4rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
+   .tilmeld_tekst {
+    margin-top: 18%;
+   }
+
+  .tilmeld_tekst h4 {
+    text-align: center;
   }
 
-  .ctatekst {
-    text-align: center;
-    margin-bottom: 1rem;
-    font-size: 1.5rem;
+  .button_control {
+    margin-top: 8%;
   }
 
   .events {
@@ -223,28 +296,43 @@ const { button_link } = Astro.props;
     margin-top: 2rem;
   }
 
-  .singleevent_overlap {
-    display: grid;
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr;
-  }
-
   .undervisertitel {
     margin-top: 5rem;
     margin-bottom: 3rem;
   }
 
+  .header {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    margin-top: 15%;
+  }
+
+  .star {
+    width: 40px;
+  }
+
   .eventoverskrift {
-    margin-top: 6rem;
+  text-align: center;
+  margin-top: 8%;
+  margin-bottom: 1.5rem;
+  }
+
+
+  .eventblob_col {
+    display: flex;
+    justify-content: space-between;
+  }
+  .arrow {
+    width: 4rem;
   }
 
   .eventinfo {
     grid-column: 1;
     grid-row: 1;
     z-index: 3;
-    margin-top: 2rem;
     /* Her er hjemmesiden brugt til borderen om billedet
-                 https://codyhouse.co/nuggets/css-gradient-borders */
+                  https://codyhouse.co/nuggets/css-gradient-borders */
     background:
       linear-gradient(rgba(255, 255, 255, 0), rgba(255, 255, 255, 0)) padding-box,
       linear-gradient(to bottom, #fffee9, #fffdb9, #6ed8a3) border-box;
@@ -252,20 +340,58 @@ const { button_link } = Astro.props;
     border: 8px solid transparent;
     height: 160px;
     padding-inline: 1rem;
+    margin-inline: 1rem;
+  }
+
+  .events h2 {
+    font-size: 1.8rem;
+  }
+
+  .events h3 {
+    color: black;
+    font-weight: 800;
+    font-size: 1.4rem;
+  }
+
+  .datoevent {
+    margin-top: 1rem;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #080808;
   }
 
   .eventtitle {
     color: #080808;
   }
 
+  body {
+    padding-top: 8rem;
+  }
+
+
+  .events {
+    margin-top: 2rem;
+  }
+
+  .singleevent_overlap {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+  }
+
   .blob {
     grid-column: 1;
     grid-row: 1;
     z-index: 0;
-    /* width: 1rem; */
+    margin-bottom: 2rem;
   }
 
-  .eventcard a {
+  .green {
+    width: 105%;
+    margin-top: 3%;
+  }
+
+  a {
     text-decoration: none;
   }
 
@@ -295,6 +421,10 @@ const { button_link } = Astro.props;
       width: 100%;
     }
 
+    .undervisertitel {
+      margin-top: 2%;
+    }
+
     .col_2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -304,12 +434,50 @@ const { button_link } = Astro.props;
     .event_col {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 60px;
+      gap: 50px;
       padding-inline: 4rem;
+    }
+
+    .blob {
+      margin-bottom: 0;
     }
 
     h1 {
       display: block;
+      margin-bottom: 3%;
+    }
+
+    .header {
+      margin-top: 7%;
+      gap: 1rem;
+    }
+
+    .events .header h2 {
+  font-size: 2.8rem;
+}
+
+    .back {
+      margin-left: 8rem;
+    }
+
+    .star {
+      width: 50px;
+    }
+
+    .tilmeld_tekst p {
+      text-align: center;
+      font-size: 2rem;
+      line-height: 3rem;
+      font-weight: 600;
+    }
+
+    .tilmeld_tekst {
+      margin-top: 10%;
+      margin-bottom: -1%;
+    }
+
+    .button_control {
+      margin-top: 3%;
     }
   }
 </style>
