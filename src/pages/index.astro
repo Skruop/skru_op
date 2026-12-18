@@ -27,7 +27,7 @@ const artists = await response.json();
         <img class="blob_logo" src="/img/blob_logo.svg" alt="logo med blå gradient blob bag ved" />
       </div>
       <div class="index-start_tekst">
-        <h1>VI BRINGER DEN MUSISKE UNDEGRUND TIL DIG</h1>
+        <h1><span class="vi_bringer">VI BRINGER</span> <span class="undergrund_1">DEN MUSISKE</span> <span class="undergrund_2">UNDEGRUND</span> <span class="til_dig">TIL DIG</span></h1>
         <p>Vi er en uafhængig, frivilligdrevet musik- og kulturplatform, der arbejder for at skabe mere plads til forskellige genrer og musikalske udtryk i Danmark.</p>
       </div>
     </div>
@@ -46,9 +46,9 @@ const artists = await response.json();
       </div>
     </div>
     <div class="artist_header">
-      <img class="star" src="public/images/star.svg" alt="Hvid stjerne logo" />
+      <img class="star" src="/public/images/star.svg" alt="Hvid stjerne illustration">
       <h2>ARTSITERNE</h2>
-      <img class="star" src="public/images/star.svg" alt="Hvid stjerne logo" />
+      <img class="star" src="/public/images/star.svg" alt="Hvid stjerne illustration">
     </div>
     <div class="grid_1-1-1">
       {artists.map((artist) => {
@@ -56,8 +56,8 @@ const artists = await response.json();
       })}
     </div>
     <div class="tilmeld_tekst">
-      <p>Er det dig vi skal høre næste gang?</p>
-      <p>Meld dig til her</p>
+      <h4>Er det dig vi skal høre næste gang?</h4>
+      <h4>Meld dig til her</h4>
     </div>
     <div class="button_control">
       <Button button_link="/opencall" button_tekst="TILMELD MIG!" />
@@ -152,7 +152,8 @@ const artists = await response.json();
   body {
     background-color: #6ed8a3;
     background: linear-gradient(0deg, rgba(110, 216, 163, 1) -0%, rgba(8, 8, 8, 1) 5%, rgba(8, 8, 8, 1) 100%);
-    padding-top: 10rem;
+    padding-top: 8rem;
+    overflow-x: hidden;
   }
 
   html {
@@ -166,18 +167,31 @@ const artists = await response.json();
     margin-bottom: 1.5rem;
   }
 
+
+  .vi_bringer {
+     display:block;
+    width: 8ch;
+    word-wrap:break-word;
+  }
+
+  .undergrund_2 {
+    display:block;
+    width: 9ch;
+    word-wrap:break-word;
+  }
+
   .index_video {
     display: grid;
-    margin-inline: -10% auto;
-    width: 120%;
+    margin-inline: -15% auto;
+    width: 130%;
   }
 
   .playlist_cover {
     display: grid;
     margin-inline: auto;
-    margin-top: -80%;
+    margin-top: -90%;
     margin-bottom: 5%;
-    width: 45%;
+    width: 55%;
   }
 
   .playlist_buttons_container {
@@ -223,10 +237,8 @@ const artists = await response.json();
     width: 40px;
   }
 
-  .tilmeld_tekst p {
+  .tilmeld_tekst h4 {
     text-align: center;
-    font-size: 1.3rem;
-    font-weight: 600;
   }
 
   .button_control {
@@ -330,6 +342,18 @@ const artists = await response.json();
       margin-bottom: 1.5rem;
     }
 
+    .vi_bringer {
+    display: inline;
+    width: 8ch;
+    word-wrap: normal;
+  }
+
+  .undergrund_2 {
+    display: inline;
+    width: 9ch;
+    word-wrap: normal;
+  }
+
     .index-start_tekst {
       margin-inline: auto;
     }
@@ -380,10 +404,7 @@ const artists = await response.json();
     }
 
     h2 {
-      color: white;
-      font-family: var(--black);
       font-size: 6rem;
-      font-weight: 1000;
     }
 
     .star {
@@ -397,7 +418,7 @@ const artists = await response.json();
 
     .tilmeld_tekst p {
       text-align: center;
-      font-size: 2.5rem;
+      font-size: 2rem;
       line-height: 3rem;
       font-weight: 600;
     }
@@ -411,7 +432,7 @@ const artists = await response.json();
       margin-top: 12%;
       margin-bottom: 0;
       width: 100%;
-      height: 40rem;
+      height: 35rem;
     }
 
     .button_control {
@@ -421,8 +442,7 @@ const artists = await response.json();
     .sponsorer {
       margin-left: 8rem;
       margin-top: 10%;
-      margin-bottom: 4%;
-      font-size: 3rem;
+      margin-bottom: 3%;
     }
     /* Hjemmeside brugt til at lave karrusellen
   https://blog.logto.io/css-only-infinite-scroll */

@@ -30,10 +30,10 @@ const { artist } = Astro.props;
 ---
 
 <PageLayout title="Fetch Example" headline="An Example With Fetch" text="Soon you know">
-  <div class="all_spacer">
-    <div class="back">
+  <div class="back">
       <Backbtn button_link="../#" />
     </div>
+  <div class="all_spacer">
     <div class="columngrid">
       <div class="orderclass">
         <img class="img" src={artist.image} alt="Carllo yaboy på scene til Skru op event" />
@@ -52,32 +52,34 @@ const { artist } = Astro.props;
       <div class="spotify">
         <iframe data-testid="embed-iframe" style="border-radius:12px" src={artist.spotify} width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
       </div>
-      <div class="tilmeldcta">
-        <p class="ctatekst">Er det dig vi skal høre næste gang? Meld dig til her</p>
-
+      <div class="tilmeld_tekst">
+      <h4>Er det dig vi skal høre næste gang?</h4>
+      <h4>Meld dig til her</h4>
+    </div>
+      <div class="button_control">
         <Button button_link="/opencall" button_tekst="TILMELD MIG!" />
       </div>
     </div>
   </div>
+  <!-- <div>
+    <img class="blue_blob1" src="/public/images/blue_blob.svg" alt="blue blob" />
+  </div>
+  <div>
+    <img class="blue_blob2" src="/public/images/blue_blob.svg" alt="blue blob" />
+  </div> -->
 </PageLayout>
 
 <style>
   body {
-    padding-top: 10rem;
+    padding-top: 8rem;
   }
 
-  .tilmeldcta {
-    margin-top: 4rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-  }
-
-  .ctatekst {
+ .tilmeld_tekst h4 {
     text-align: center;
-    margin-bottom: 1rem;
-    font-size: 1.5rem;
+  }
+
+  .button_control {
+    margin-top: 8%;
   }
 
   .img {
@@ -89,24 +91,31 @@ const { artist } = Astro.props;
     border: 8px solid transparent;
   }
   .title {
-    margin-bottom: 3rem;
+    margin-bottom: 1.5rem;
   }
 
   .spotify {
     width: 100%;
     /* margin-left: 12rem; */
-    margin-top: 5rem;
-  }
-
-  .orderclass {
+    margin-top: 4rem;
     margin-bottom: 5rem;
   }
 
+  .orderclass {
+    margin-bottom: 3.5rem;
+  }
+
   .back {
-    margin-bottom: 2rem;
+    margin-bottom: 3rem;
+    margin-left: 2rem;
   }
 
   @media screen and (min-width: 768px) {
+.back {
+  margin-left: 8rem;
+  margin-bottom: 1rem;
+}
+
     .columngrid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -115,6 +124,28 @@ const { artist } = Astro.props;
       .orderclass {
         order: 2;
       }
+    }
+
+    .img {
+      width: 80%;
+      margin-inline: auto;
+      margin-bottom: 3rem;
+    }
+
+    .tilmeld_tekst p {
+      text-align: center;
+      font-size: 2rem;
+      line-height: 3rem;
+      font-weight: 600;
+    }
+
+    .tilmeld_tekst {
+      margin-top: 5%;
+      margin-bottom: -1%;
+    }
+
+    .button_control {
+      margin-top: 3%;
     }
   }
 </style>

@@ -31,10 +31,10 @@ const { event } = Astro.props;
 <!-- {event.date} -->
 
 <PageLayout title="Fetch Example" headline="An Example With Fetch" text="Soon you know">
-  <div class="all_spacer">
-    <div class="back">
+  <div class="back">
       <Backbtn button_link="../arkiv" />
     </div>
+  <div class="all_spacer">
     <div class="upper_col">
       <div class="uppertext">
         <div>
@@ -117,6 +117,7 @@ const { event } = Astro.props;
 </PageLayout>
 
 <style>
+
   .carousel {
     margin: 0 auto;
     padding-bottom: 30px;
@@ -156,11 +157,12 @@ const { event } = Astro.props;
   }
 
   body {
-    padding-top: 10rem;
+    padding-top: 8rem;
   }
 
   .back {
-    margin-bottom: 2rem;
+    margin-bottom: -2rem;
+    margin-left: 2rem;
   }
 
   .lineup {
@@ -188,11 +190,12 @@ const { event } = Astro.props;
 
   h1 {
     margin-bottom: 2rem;
+    text-align: center;
   }
 
   .sponsorcontainer {
     margin-top: 5rem;
-    padding-inline: 6rem;
+    margin-inline: 2rem;
   }
 
   .sponsor_col {
@@ -230,6 +233,11 @@ const { event } = Astro.props;
     height: 5rem;
   }
   @media screen and (min-width: 768px) {
+
+    .back {
+    margin-left: 8rem;
+  }
+
     .upper_col {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -270,5 +278,13 @@ const { event } = Astro.props;
       z-index: 5;
       position: relative;
     }
+    .sponsorer {
+  margin-left: 8rem;
+  margin-top: 5%;
+  margin-bottom: 4%;
+  font-size: 2.8rem;
+  z-index: 2;
+  position: relative;
+}
   }
 </style>

@@ -4,10 +4,10 @@ import Backbtn from "../components/Backbtn.astro";
 ---
 
 <PageLayout title="Fetch Example" headline="An Example With Fetch" text="Soon you know">
-  <div class="all_spacer">
-    <div class="back">
+  <div class="back">
       <Backbtn button_link="/#" />
     </div>
+  <div class="all_spacer">
     <div class="hero_col">
       <div class="opentext">
         <h1>Open call</h1>
@@ -98,16 +98,17 @@ import Backbtn from "../components/Backbtn.astro";
 
 <style>
   body {
-    padding-top: 10rem;
+    padding-top: 8rem;
   }
 
   .back {
     margin-bottom: 2rem;
+    margin-left: 2rem;
   }
 
   .heroimg {
-    /* Her er hjemmesiden brugt til borderen om billedet
-                                                       https://codyhouse.co/nuggets/css-gradient-borders */
+  /* Her er hjemmesiden brugt til borderen om billedet
+  https://codyhouse.co/nuggets/css-gradient-borders */
     background:
       linear-gradient(white, white) padding-box,
       linear-gradient(to bottom, #fffee9, #fffdb9, #6ed8a3) border-box;
@@ -124,9 +125,15 @@ import Backbtn from "../components/Backbtn.astro";
   }
 
   p {
-    font-size: 2rem;
-    line-height: 3rem;
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1.7rem;
   }
+
+  .list_col {
+    margin-left: 2rem;
+  }
+
   ul {
     color: white;
     font-family: var(--black);
@@ -136,6 +143,9 @@ import Backbtn from "../components/Backbtn.astro";
 
   li {
     margin-block: 1rem;
+    font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1.7rem;
   }
 
   .star {
@@ -146,7 +156,7 @@ import Backbtn from "../components/Backbtn.astro";
   }
 
   .starimg {
-    width: 50px;
+    width: 60px;
   }
 
   .formcontainer {
@@ -216,6 +226,10 @@ import Backbtn from "../components/Backbtn.astro";
   }
 
   @media screen and (min-width: 768px) {
+    .back {
+      margin-left: 8rem;
+    }
+
     .hero_col {
       display: grid;
       grid-template-columns: 1fr 1fr;

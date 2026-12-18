@@ -7,10 +7,9 @@ const { button_link } = Astro.props;
   <div class="all_spacer">
     <div>
       <h1>KONTAKT</h1>
-      <h2>
-        HAR DU SPØRGSMÅL ELLER ANDRE TANKER? <br />
-        TØV IKKE MED AT KONTAKT OS HER!
-      </h2>
+      <h2>HAR DU SPØRGSMÅL ELLER ANDRE TANKER</h2>
+        <h2>TØV IKKE MED AT KONTAKTE OS HER!</h2>
+      
 
       <div class="column1">
         <div class="container">
@@ -19,7 +18,7 @@ const { button_link } = Astro.props;
         </div>
 
         <div class="container">
-          <h3>SOCIALS</h3>
+          <h3 class="social">SOCIALS</h3>
           <ul class="list-styling">
             <li>
               <a href="https://www.instagram.com/skru.op/">INSTAGRAM</a>
@@ -48,15 +47,17 @@ const { button_link } = Astro.props;
 
 <style>
   .rød-blob {
-    width: 100%;
-    right: -40%;
-    top: 60%;
+    width: 160%;
+    right: -80%;
+    top: 25%;
+    rotate: -100deg;
     position: absolute;
     z-index: 1;
   }
 
   body {
-    padding-top: 10rem;
+    padding-top: 8rem;
+    position: relative;
     overflow-x: hidden;
   }
 
@@ -64,25 +65,49 @@ const { button_link } = Astro.props;
     text-decoration: none;
     color: white;
     font-family: "DM Sans", sans-serif;
-    font-optical-sizing: auto;
     font-weight: 600;
+    font-size: 1.2rem;
     font-style: normal;
   }
 
+  p {
+    font-size: 1.2rem;
+  }
+
+  li {
+    margin-bottom: 0.3rem;
+    list-style: none;
+  }
+
+  h2 {
+    margin-bottom: 1rem;
+  }
+
   h3 {
-    margin-top: 2rem;
+    text-decoration: underline;
+    margin-bottom: 0.5rem;
+  }
+
+  .container {
+    margin-bottom: 2.5rem;
   }
 
   @media screen and (min-width: 768px) {
     .column1 {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 3rem;
+      gap: 0;
     }
+
+    .container .list-styling, .social {
+      margin-left: -10rem;
+    }
+
     .rød-blob {
       width: 70%;
       top: 10%;
-      right: -30%;
+      right: -20%;
+      rotate: 160deg;
     }
   }
 
