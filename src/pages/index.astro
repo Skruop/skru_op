@@ -27,7 +27,9 @@ const artists = await response.json();
         <img class="blob_logo" src="/img/blob_logo.svg" alt="logo med blå gradient blob bag ved" />
       </div>
       <div class="index-start_tekst">
-        <h1><span class="vi_bringer">VI BRINGER</span> <span class="undergrund_1">DEN MUSISKE</span> <span class="undergrund_2">UNDEGRUND</span> <span class="til_dig">TIL DIG</span></h1>
+        <h1>
+          <span class="vi_bringer">VI BRINGER</span> <span class="undergrund_1">DEN MUSISKE</span> <span class="undergrund_2">UNDEGRUND</span> <span class="til_dig">TIL DIG</span>
+        </h1>
         <p>Vi er en uafhængig, frivilligdrevet musik- og kulturplatform, der arbejder for at skabe mere plads til forskellige genrer og musikalske udtryk i Danmark.</p>
       </div>
     </div>
@@ -46,9 +48,9 @@ const artists = await response.json();
       </div>
     </div>
     <div class="artist_header">
-      <img class="star" src="/public/images/star.svg" alt="Hvid stjerne illustration">
-      <h2>ARTSITERNE</h2>
-      <img class="star" src="/public/images/star.svg" alt="Hvid stjerne illustration">
+      <img class="star" src="/public/images/star.svg" alt="Hvid stjerne illustration" />
+      <h2>ARTISTERNE</h2>
+      <img class="star" src="/public/images/star.svg" alt="Hvid stjerne illustration" />
     </div>
     <div class="grid_1-1-1">
       {artists.map((artist) => {
@@ -167,17 +169,16 @@ const artists = await response.json();
     margin-bottom: 1.5rem;
   }
 
-
   .vi_bringer {
-     display:block;
+    display: block;
     width: 8ch;
-    word-wrap:break-word;
+    word-wrap: break-word;
   }
 
   .undergrund_2 {
-    display:block;
+    display: block;
     width: 9ch;
-    word-wrap:break-word;
+    word-wrap: break-word;
   }
 
   .index_video {
@@ -343,16 +344,16 @@ const artists = await response.json();
     }
 
     .vi_bringer {
-    display: inline;
-    width: 8ch;
-    word-wrap: normal;
-  }
+      display: inline;
+      width: 8ch;
+      word-wrap: normal;
+    }
 
-  .undergrund_2 {
-    display: inline;
-    width: 9ch;
-    word-wrap: normal;
-  }
+    .undergrund_2 {
+      display: inline;
+      width: 9ch;
+      word-wrap: normal;
+    }
 
     .index-start_tekst {
       margin-inline: auto;
