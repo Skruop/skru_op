@@ -15,7 +15,7 @@ Sitet består af flere sider, hvor brugeren kan:
 ## Links
 
 - GitHub repository: https://github.com/Skruop/skru_op.git
-- Netlify: [indsæt link]
+- Netlify: https://skruop.netlify.app/
 - Figma: https://www.figma.com/design/SWwmEQKQ3joKQ8JHl81AR1/Udvikling?node-id=362-102&t=qlLCLLxw6CKo8yZj-1
 - Projektstyring: https://www.figma.com/design/SWwmEQKQ3joKQ8JHl81AR1/Udvikling?node-id=362-102
 
