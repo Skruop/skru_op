@@ -24,7 +24,7 @@ const artists = await response.json();
   <div class="all_spacer">
     <div class="grid_1_1">
       <div>
-        <img class="blob_logo" src="/img/blob_logo.svg" alt="logo med blå gradient blob bag ved" />
+        <img class="blob_logo" src="/assets/blob_logo.svg" alt="logo med blå gradient blob bag ved" />
       </div>
       <div class="index-start_tekst">
         <h1>
@@ -35,9 +35,9 @@ const artists = await response.json();
     </div>
     <div class="playlist_container">
       <video autoplay muted loop class="index_video">
-        <source src="/video/greenloop.mp4" type="video/mp4" />
+        <source src="/assets/greenloop.mp4" type="video/mp4" />
       </video>
-      <img class="playlist_cover" src="/images/playlist_cover.webp" alt="Playlist cover" />
+      <img class="playlist_cover" src="/assets/playlist_cover.webp" alt="Playlist cover" />
       <div class="playlist_buttons_container">
         <button class="playlist_buttons spotify_button">
           <a href="#">SPOTIFY</a>
@@ -48,9 +48,9 @@ const artists = await response.json();
       </div>
     </div>
     <div class="artist_header">
-      <img class="star" src="/public/images/star.svg" alt="Hvid stjerne illustration" />
+      <img class="star" src="/public/assets/star.svg" alt="Hvid stjerne illustration" />
       <h2>ARTISTERNE</h2>
-      <img class="star" src="/public/images/star.svg" alt="Hvid stjerne illustration" />
+      <img class="star" src="/public/assets/star.svg" alt="Hvid stjerne illustration" />
     </div>
     <div class="grid_1-1-1">
       {artists.map((artist) => {
@@ -66,7 +66,7 @@ const artists = await response.json();
     </div>
   </div>
   <div>
-    <img class="banner" src="/public/images/banner.webp" alt="Skru Op event banner" />
+    <img class="banner" src="/public/assets/banner.webp" alt="Skru Op event banner" />
   </div>
   <div class="all_spacer">
     <div class="button_control">
@@ -74,78 +74,38 @@ const artists = await response.json();
     </div>
   </div>
   <h3 class="sponsorer">Sponsorer</h3>
-  <!-- Øverste sponsor karrusel mod højre -->
+   <!-- Øverste sponsor karrusel mod højre -->
   <div class="carousel">
     <div class="group">
-      <div class="card">
-        <img class="sponsor_logo" src="/public/img/tuborg.svg" alt="Tuborg logo" />
-      </div>
-      <div class="card">
-        <img class="sponsor_logo" src="/public/img/ionos.svg" alt="Ionos Management logo" />
-      </div>
-      <div class="card">
-        <img class="sponsor_logo_bigger" src="/public/img/buhu.svg" alt="Buhurage logo" />
-      </div>
-      <div class="card">
-        <img class="sponsor_logo_smaller" src="/public/img/gunst.svg" alt="Gunst logo" />
-      </div>
-      <div class="card">
-        <img class="sponsor_logo_bigger" src="/public/img/synagi.svg" alt="Synagi logo" />
-      </div>
+      <div class="card"><img class="sponsor_logo" src="/public/assets/tuborg.svg" alt="Tuborg logo"></div>
+      <div class="card"><img class="sponsor_logo" src="/public/assets/ionos.svg" alt="Ionos Management logo"></div>
+      <div class="card"><img class="sponsor_logo_bigger" src="/public/assets/buhu.svg" alt="Buhurage logo"></div>
+      <div class="card"><img class="sponsor_logo_smaller" src="/public/assets/gunst.svg" alt="Gunst logo"></div>
+      <div class="card"><img class="sponsor_logo_bigger" src="/public/assets/synagi.svg" alt="Synagi logo"></div>
     </div>
     <div aria-hidden="true" class="group">
-      <div class="card">
-        <img class="sponsor_logo" src="/public/img/tuborg.svg" alt="Tuborg logo" />
-      </div>
-      <div class="card">
-        <img class="sponsor_logo" src="/public/img/ionos.svg" alt="Ionos Management logo" />
-      </div>
-      <div class="card">
-        <img class="sponsor_logo_bigger" src="/public/img/buhu.svg" alt="Buhurage logo" />
-      </div>
-      <div class="card">
-        <img class="sponsor_logo_smaller" src="/public/img/gunst.svg" alt="Gunst logo" />
-      </div>
-      <div class="card">
-        <img class="sponsor_logo_bigger" src="/public/img/synagi.svg" alt="Synagi logo" />
-      </div>
+      <div class="card"><img class="sponsor_logo" src="/public/assets/tuborg.svg" alt="Tuborg logo"></div>
+      <div class="card"><img class="sponsor_logo" src="/public/assets/ionos.svg" alt="Ionos Management logo"></div>
+      <div class="card"><img class="sponsor_logo_bigger" src="/public/assets/buhu.svg" alt="Buhurage logo"></div>
+      <div class="card"><img class="sponsor_logo_smaller" src="/public/assets/gunst.svg" alt="Gunst logo"></div>
+      <div class="card"><img class="sponsor_logo_bigger" src="/public/assets/synagi.svg" alt="Synagi logo"></div>
     </div>
   </div>
   <!-- Nederste sponsor karrusel mod venstre -->
   <div class="carousel-2">
     <div class="group-2">
-      <div class="card">
-        <img class="sponsor_logo" src="/public/img/tuborg.svg" alt="Tuborg logo" />
-      </div>
-      <div class="card">
-        <img class="sponsor_logo" src="/public/img/ionos.svg" alt="Ionos Management logo" />
-      </div>
-      <div class="card">
-        <img class="sponsor_logo_bigger" src="/public/img/buhu.svg" alt="Buhurage logo" />
-      </div>
-      <div class="card">
-        <img class="sponsor_logo_smaller" src="/public/img/gunst.svg" alt="Gunst logo" />
-      </div>
-      <div class="card">
-        <img class="sponsor_logo_bigger" src="/public/img/synagi.svg" alt="Synagi logo" />
-      </div>
+      <div class="card"><img class="sponsor_logo" src="/public/assets/tuborg.svg" alt="Tuborg logo"></div>
+      <div class="card"><img class="sponsor_logo" src="/public/assets/ionos.svg" alt="Ionos Management logo"></div>
+      <div class="card"><img class="sponsor_logo_bigger" src="/public/assets/buhu.svg" alt="Buhurage logo"></div>
+      <div class="card"><img class="sponsor_logo_smaller" src="/public/assets/gunst.svg" alt="Gunst logo"></div>
+      <div class="card"><img class="sponsor_logo_bigger" src="/public/assets/synagi.svg" alt="Synagi logo"></div>
     </div>
     <div aria-hidden="true" class="group-2">
-      <div class="card">
-        <img class="sponsor_logo" src="/public/img/tuborg.svg" alt="Tuborg logo" />
-      </div>
-      <div class="card">
-        <img class="sponsor_logo" src="/public/img/ionos.svg" alt="Ionos Management logo" />
-      </div>
-      <div class="card">
-        <img class="sponsor_logo_bigger" src="/public/img/buhu.svg" alt="Buhurage logo" />
-      </div>
-      <div class="card">
-        <img class="sponsor_logo_smaller" src="/public/img/gunst.svg" alt="Gunst logo" />
-      </div>
-      <div class="card">
-        <img class="sponsor_logo_bigger" src="/public/img/synagi.svg" alt="Synagi logo" />
-      </div>
+      <div class="card"><img class="sponsor_logo" src="/public/assets/tuborg.svg" alt="Tuborg logo"></div>
+      <div class="card"><img class="sponsor_logo" src="/public/assets/ionos.svg" alt="Ionos Management logo"></div>
+      <div class="card"><img class="sponsor_logo_bigger" src="/public/assets/buhu.svg" alt="Buhurage logo"></div>
+      <div class="card"><img class="sponsor_logo_smaller" src="/public/assets/gunst.svg" alt="Gunst logo"></div>
+      <div class="card"><img class="sponsor_logo_bigger" src="/public/assets/synagi.svg" alt="Synagi logo"></div>
     </div>
   </div>
 </PageLayout>
